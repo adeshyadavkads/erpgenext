@@ -127,7 +127,30 @@
 
   function closeModal() {
     const backdrop = document.getElementById('erp-modal-backdrop');
-    if (backdrop) backdrop.classList.remove('open');
+    if (backdrop) {
+      backdrop.querySelectorAll('video').forEach((v) => v.pause());
+      backdrop.classList.remove('open');
+    }
+  }
+
+  // Hero ERP Presentation Video Chapter Switcher
+  const heroVideo = document.getElementById('hero-erp-video');
+  const heroVideoButtons = document.querySelectorAll('[data-hero-video]');
+  if (heroVideo && heroVideoButtons.length) {
+    heroVideoButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        heroVideoButtons.forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        const src = btn.getAttribute('data-hero-video');
+        const poster = btn.getAttribute('data-poster');
+        if (poster) heroVideo.setAttribute('poster', poster);
+        if (src && heroVideo.getAttribute('src') !== src) {
+          heroVideo.src = src;
+          heroVideo.load();
+          heroVideo.play().catch(() => {});
+        }
+      });
+    });
   }
 
   document.querySelectorAll('[data-video-story]').forEach((btn) => {
@@ -137,14 +160,17 @@
       const quote = btn.getAttribute('data-quote') || '';
       const metric = btn.getAttribute('data-metric') || 'Saves 8+ hours every month with Erpgenext';
       const img = btn.getAttribute('data-img') || btn.querySelector('img')?.src || '';
+      const vid = btn.getAttribute('data-video') || 'https://assets.mixkit.co/videos/42666/42666-720.mp4';
       openModal(
-        name + ' — Customer Spotlight',
-        `<div style="display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center">
-          <img src="${img}" alt="${name}" style="width:180px;height:210px;object-fit:cover;border-radius:10px">
+        name + ' — Presentation & Story',
+        `<div style="display:flex;flex-direction:column;gap:18px">
+          <div style="border-radius:10px;overflow:hidden;background:#05125f;aspect-ratio:16/9">
+            <video src="${vid}" poster="${img}" controls autoplay muted playsinline loop style="width:100%;height:100%;object-fit:cover;display:block"></video>
+          </div>
           <div>
             <span style="display:inline-block;background:#e9f1ff;color:#1f3dff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px">${metric}</span>
             <p style="font-family:var(--serif);font-size:21px;line-height:1.3;margin:0 0 12px;color:#05125f">“${quote}”</p>
-            <p style="margin:0 0 18px;font-size:13px;color:#4b527a"><strong>${name}</strong><br>${role}</p>
+            <p style="margin:0 0 16px;font-size:13px;color:#4b527a"><strong>${name}</strong> · ${role}</p>
             <a class="btn" href="signup.html">Try Erpgenext Free</a>
             <a class="btn o" href="dashboard.html" style="margin-left:8px">Launch Live ERP Demo</a>
           </div>

@@ -896,6 +896,119 @@ button {
   background: linear-gradient(180deg, #7cb8ff 0%, #4b8dff 100%);
 }
 
+/* Hero ERP Presentation Video Card */
+.hero-video-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #e1e4f4;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-video-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hero-video-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.hero-video-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+}
+
+.hero-video-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--navy);
+  aspect-ratio: 16 / 9;
+}
+
+.hero-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-video-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hero-chap-btn {
+  border: 1px solid #dce0f2;
+  background: #f6f8fe;
+  color: var(--navy);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.hero-chap-btn span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.hero-chap-btn:hover {
+  border-color: var(--blue);
+}
+
+.hero-chap-btn.on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.hero-chap-btn.on span {
+  color: #b7c8ff;
+}
+
+.hero-video-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eceef8;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-video-foot a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-video-foot a:hover {
+  text-decoration: underline;
+}
+
 /* Blog Subnav & Cards */
 .blog-subnav {
   border-top: 1px solid #e3e0ea;
@@ -1437,7 +1550,8 @@ button {
   .cards-grid,
   .trust-grid,
   .footer-grid,
-  .erp-metrics-row {
+  .erp-metrics-row,
+  .hero-video-chapters {
     grid-template-columns: 1fr;
   }
   .cta-banner h2 {
