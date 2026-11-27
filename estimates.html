@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Erpgenext Estimates – Land your dream customers faster</title>
+  <meta name="description" content="Create custom estimates, collect deposits upfront, and convert approved quotes into invoices in one click.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:48px 0 54px}
+    .hero h1{font-size:46px;line-height:1.08;margin-bottom:18px;color:var(--navy)}
+    .hero p{font-size:15.5px;margin:0 0 24px;max-width:420px}
+    .est-app{background:var(--navy);border-radius:12px;padding:26px 0 0 26px;overflow:hidden;box-shadow:var(--shadow-md)}
+    .est-app-in{background:#fff;border-radius:8px 0 0 0;overflow:hidden}
+    .est-row{background:#dcebff;padding:16px 20px;display:flex;gap:10px;justify-content:flex-end;align-items:center;font-size:13px;font-weight:700}
+    .est-row span.box{background:#fff;border:1px solid #b8c5ea;padding:4px 16px;border-radius:4px}
+    .c3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:52px}
+    .c3-card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e1e3f2;box-shadow:var(--shadow-sm)}
+    .c3-top{background:var(--sky-mid);height:145px;display:flex;align-items:center;justify-content:center;padding:16px}
+    .c3-card h3{font-family:var(--sans);font-weight:700;font-size:17px;margin:18px 18px 8px;color:var(--navy)}
+    .c3-card p{font-size:13.5px;margin:0 18px 20px;color:#303657}
+    .pq-band{background:var(--pink);padding:52px 24px}
+    .qb-card{background:#fff;border-radius:12px;max-width:780px;margin:0 auto;padding:28px 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+    .qb-card q{font-family:var(--serif);font-size:19px;line-height:1.35;quotes:none;display:block;color:var(--navy)}
+    .qb-card small{display:block;margin-top:14px;font-size:12px;font-weight:700}
+    .qb-card .photo-frame{height:190px}
+    .wow-sec{padding:64px 0;text-align:center}
+    .wow-sec h2{font-size:36px;margin-bottom:12px;color:var(--navy)}
+    .wg{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:28px;text-align:left;align-items:center;margin-top:36px}
+    .wg h3{font-family:var(--sans);font-weight:700;font-size:16px;margin-bottom:6px;color:var(--navy)}
+    .wg p{font-size:13.5px;margin:0 0 24px;color:#303657}
+    .est-preview{background:var(--sky-mid);border-radius:10px;border:3px solid var(--blue);padding:20px;color:#fff}
+    .est-preview-in{background:#fff;color:var(--ink);border-radius:6px;margin-top:12px;padding:16px;font-size:13px}
+    .cash-sec{background:var(--ice);padding:64px 0}
+    .cash-sec h2{font-size:36px;text-align:center;margin-bottom:10px;color:var(--navy)}
+    .cg{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;margin-top:34px}
+    .dep-tab{padding:16px 18px;border-radius:8px;margin-bottom:10px;font-size:13.5px;cursor:pointer;transition:background .15s ease}
+    .dep-tab.on{background:#fff;box-shadow:var(--shadow-sm)}
+    .dep-tab b{display:block;font-size:16px;margin-bottom:4px;color:var(--navy)}
+    .dep-box{background:var(--blue);border-radius:12px;padding:28px;position:relative}
+    .dep-doc{background:#fff;border-radius:8px;overflow:hidden;box-shadow:var(--shadow-md)}
+    .dep-doc-h{background:var(--violet);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;font-family:var(--serif);font-size:18px}
+    .dep-badge{display:inline-block;margin:18px;background:#eef3ff;color:var(--blue);border-radius:8px;padding:12px 18px;font-weight:700;font-size:14px}
+    @media(max-width:860px){.hero,.c3,.wg,.cg,.qb-card{grid-template-columns:1fr}.hero h1{font-size:36px}}
+    
+  </style>
+</head>
+<body id="top">
+
+<div class="promo-bar">
+  <div class="promo-inner">
+    <div class="promo-copy">
+      BLACK FRIDAY: UP TO 25% OFF BOOKKEEPING AND UP TO $40 OFF COACHING <span class="hl">FROM ERPGENEXT ADVISORS†</span>
+    </div>
+    <div class="promo-actions">
+      <a class="btn sm" href="advisors.html#black-friday">Learn more</a>
+      <a class="terms" href="legal.html#terms">See Terms and Conditions</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand-logo" href="index.html" aria-label="Erpgenext Home">
+      <svg width="32" height="26" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#1f3dff"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#1f3dff"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#05125f"/>
+  </svg>
+      <span class="brand-logo-text">Erpgenext</span>
+    </a>
+
+    <ul class="nav-links">
+      <li class="nav-item">
+        <button class="nav-trigger active" type="button" data-mega-trigger="mega-solutions" aria-expanded="false">
+          Solutions
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </button>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="advisors.html">Advisors</a></li>
+      <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+      <li class="nav-item">
+        <button class="nav-trigger" type="button" data-mega-trigger="mega-resources" aria-expanded="false">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </button>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="tax-readiness.html">Tax Readiness</a></li>
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Live ERP</a></li>
+    </ul>
+
+    <div class="nav-spacer"></div>
+
+    <div class="nav-cta">
+      <a class="btn o sm" href="login.html">Log in</a>
+      <a class="btn sm" href="signup.html">Get started now</a>
+    </div>
+
+    <button class="mobile-toggle" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+  </div>
+
+  <!-- Solutions Mega Menu (matches Screenshot 1) -->
+  <div class="mega-panel" id="mega-solutions">
+    <div class="mega-inner mega-solutions-grid">
+      <div>
+        <div class="mega-col-title">Stay organized &amp; tax-ready</div>
+        <div class="mega-list">
+          <a class="mega-item" href="accounting.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg></span>
+            <span><div class="mega-item-title">Accounting</div><div class="mega-item-desc">Track income and expenses for more accurate books</div></span>
+          </a>
+          <a class="mega-item" href="receipts.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6M9 12h6M9 16h4"/></svg></span>
+            <span><div class="mega-item-title">Receipts</div><div class="mega-item-desc">Scan and store receipts to track and organize expenses</div></span>
+          </a>
+          <a class="mega-item" href="mobile-app.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <span><div class="mega-item-title">Mobile app</div><div class="mega-item-desc">Manage invoices, expenses, and receipts on-the-go</div></span>
+          </a>
+          <a class="mega-item" href="integrations.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <span><div class="mega-item-title">Integrations</div><div class="mega-item-desc">Connect the tools you use to reduce manual work.</div></span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="mega-col-title">Get paid</div>
+        <div class="mega-list">
+          <a class="mega-item" href="invoicing.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+            <span><div class="mega-item-title">Invoicing</div><div class="mega-item-desc">Send professional invoices and wow clients</div></span>
+          </a>
+          <a class="mega-item" href="estimates.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+            <span><div class="mega-item-title">Estimates &amp; Deposits</div><div class="mega-item-desc">Create estimates and collect deposits to secure projects</div></span>
+          </a>
+          <a class="mega-item" href="payments.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+            <span><div class="mega-item-title">Payments</div><div class="mega-item-desc">Accept credit cards and bank payments to get paid fast</div></span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="mega-col-title">Pay yourself &amp; your team</div>
+        <div class="mega-list">
+          <a class="mega-item" href="payroll.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17a4 4 0 0 1 7 0"/></svg></span>
+            <span><div class="mega-item-title">Payroll</div><div class="mega-item-desc">Run payroll for employees or contractors with peace of mind</div></span>
+          </a>
+          <a class="mega-item" href="dashboard.html">
+            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+            <span><div class="mega-item-title">Live ERP Console</div><div class="mega-item-desc">Explore Erpgenext live ledger, invoicing, and reporting demo</div></span>
+          </a>
+        </div>
+      </div>
+
+      <a class="mega-promo-card" href="pricing.html#pro">
+        <h4>Let Erpgenext do the heavy-lifting</h4>
+        <div class="mega-laptop">
+          <div class="mega-laptop-top">
+            <span>Erpgenext ERP</span>
+            <span>Insights for you</span>
+          </div>
+          <div class="mega-laptop-grid">
+            <div class="mega-donut"></div>
+            <div class="mega-mini-bars">
+              <span style="height:45%"></span><span style="height:68%"></span><span style="height:55%"></span>
+              <span style="height:82%"></span><span style="height:70%"></span><span style="height:95%"></span>
+              <span style="height:64%"></span><span style="height:88%"></span>
+            </div>
+          </div>
+        </div>
+        <div class="mega-promo-foot">
+          <strong>Pro plan</strong>
+          <span>Look polished and save time on admin tasks</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Resources Mega Menu (matches Screenshot 2) -->
+  <div class="mega-panel" id="mega-resources">
+    <div class="mega-inner">
+      <div class="mega-res-top">
+        <a class="mega-res-blog" href="blog.html">Blog &rsaquo;</a>
+      </div>
+
+      <div class="mega-resources-grid">
+        <div class="res-cat-list">
+          <a class="res-cat-link" href="community-digest.html"><span class="badge-new">NEW</span> Community Digest</a>
+          <a class="res-cat-link" href="blog-accounting.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 3v18M5 8h14M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg> Bookkeeping &amp; Accounting</a>
+          <a class="res-cat-link" href="blog-taxes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Small business taxes</a>
+          <a class="res-cat-link" href="blog-business-planning.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg> Business planning</a>
+          <a class="res-cat-link" href="blog-cash-flow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Cash flow</a>
+          <a class="res-cat-link" href="blog-financial-statements.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg> Financial statements</a>
+          <a class="res-cat-link" href="blog-entrepreneurship.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Entrepreneurship</a>
+          <a class="res-cat-link" href="blog-payroll.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0"/></svg> Payroll</a>
+        </div>
+
+        <div>
+          <div class="res-group-head">
+            <span class="res-group-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+            <span>Tax season prep</span>
+          </div>
+          <div class="res-text-links">
+            <a href="tax-readiness.html#guides">Small business tax season guide</a>
+            <a href="tools.html#tax-checklist">Tax season checklist</a>
+            <a href="tools.html#pnl-guide">What is a profit and loss statement?</a>
+            <a href="tools.html#balance-sheet-guide">What is a balance sheet?</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="res-group-head">
+            <span class="res-group-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <span>Bookkeeping how-tos</span>
+          </div>
+          <div class="res-text-links">
+            <a href="blog-accounting.html">Small business bookkeeping guide</a>
+            <a href="tools.html#daily-checklist">Daily bookkeeping checklist</a>
+            <a href="tools.html#month-end-checklist">Month-end accounting checklist</a>
+            <a href="tools.html#cashflow-guide">What is a cash flow statement?</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="res-group-head">
+            <span class="res-group-icon res-group-icon--navy"><svg width="20" height="16" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#ffffff"/>
+  </svg></span>
+            <span>Compare Erpgenext</span>
+          </div>
+          <div class="res-text-links">
+            <a href="compare.html#quickbooks">Erpgenext vs. QuickBooks</a>
+            <a href="compare.html#honeybook">Erpgenext vs. HoneyBook</a>
+            <a href="compare.html#freshbooks">Erpgenext vs. FreshBooks</a>
+            <a href="compare.html#xero">Erpgenext vs. Xero</a>
+            <a href="compare.html#zipbooks">Erpgenext vs. ZipBooks</a>
+            <a href="compare.html#sage">Erpgenext vs. Sage</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-support-bar">
+        <div class="mega-support-title">Support</div>
+        <div class="mega-support-cards">
+          <a class="mega-support-card" href="support.html#how-it-works">
+            <span class="sup-ic">?</span>
+            <span>How support works</span>
+          </a>
+          <a class="mega-support-card" href="support.html#help-center">
+            <span class="sup-ic">🔍</span>
+            <span>Help center</span>
+          </a>
+          <a class="mega-support-card" href="support.html#status">
+            <span class="sup-ic">!</span>
+            <span>Status page</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer-group">
+      <strong>Solutions</strong>
+      <div class="mobile-drawer-links">
+        <a href="accounting.html">Accounting</a>
+        <a href="invoicing.html">Invoicing</a>
+        <a href="estimates.html">Estimates</a>
+        <a href="payments.html">Payments</a>
+        <a href="receipts.html">Receipts</a>
+        <a href="payroll.html">Payroll</a>
+        <a href="mobile-app.html">Mobile app</a>
+        <a href="integrations.html">Integrations</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-group">
+      <strong>Platform &amp; Resources</strong>
+      <div class="mobile-drawer-links">
+        <a href="advisors.html">Advisors</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="tax-readiness.html">Tax Readiness</a>
+        <a href="dashboard.html">Live ERP Demo</a>
+        <a href="blog.html">Blog</a>
+        <a href="community-digest.html">Community Digest</a>
+        <a href="compare.html">Compare Erpgenext</a>
+        <a href="support.html">Help Center</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a class="btn o" href="login.html">Log in</a>
+      <a class="btn" href="signup.html">Get started now</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="w hero">
+  <div>
+    <h1>Land your dream customers faster</h1>
+    <p>Choose a customizable template, request a deposit through an estimate, track its progress, then convert your estimate into an invoice faster than your customer can say, "You're hired."</p>
+    <a class="btn p" href="signup.html">Get started now</a>
+  </div>
+  <div class="est-app">
+    <div class="est-app-in">
+      <div class="est-row"><span>Deposit Request:</span><span class="box">50 %</span><span>$2,500.00</span></div>
+      <div style="padding:20px">
+        <div style="font-weight:700;color:var(--navy);margin-bottom:10px">Estimate #EST-884 · Kitchen Remodel</div>
+        <div style="font-size:13px;color:#4b527a;margin-bottom:16px">Client can approve &amp; pay 50% deposit online with one click.</div>
+        <div style="text-align:right"><span class="btn sm">Save and continue</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w c3">
+  <div class="c3-card">
+    <div class="c3-top">
+      <div style="background:#fff;border-radius:8px;width:100%;padding:12px;font-size:11.5px">
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span>Status</span><span>Customer</span><span>Amount</span></div>
+        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Accepted</span><span>Jenny Wilson</span><span>$1,003.10</span></div>
+        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Converted</span><span>Josh Richards</span><span>$4,150.50</span></div>
+      </div>
+    </div>
+    <h3>Stay on top of your estimates</h3>
+    <p>Track estimates in real-time and collect upfront deposits before project kickoff.</p>
+  </div>
+  <div class="c3-card">
+    <div class="c3-top"><span style="background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:8px;padding:12px 20px;font-weight:700;font-size:15px">⊕ Request deposit</span></div>
+    <h3>Know where every estimate stands</h3>
+    <p>Customers pay deposits right inside the estimate—eliminating endless follow-up emails.</p>
+  </div>
+  <div class="c3-card">
+    <div class="c3-top">
+      <div style="background:#e5f1ff;border:2px solid #fff;border-radius:8px;padding:14px 18px;text-align:center;color:var(--navy);font-size:12.5px">
+        Estimate Total: <strong>$5,000</strong><br>
+        <span style="display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border-radius:99px;padding:5px 14px;font-weight:700">Convert to invoice</span>
+      </div>
+    </div>
+    <h3>Convert to invoices instantly</h3>
+    <p>Turn approved estimates into ready-to-pay invoices in one click—zero copy-pasting.</p>
+  </div>
+</section>
+
+<section class="pq-band">
+  <div class="qb-card">
+    <div>
+      <q>“We build the estimate, the client accepts it online, hits deposit, and we convert it right into an invoice and get started. That's been huge for our small team.”</q>
+      <small>Corey Kenerly – Co-owner, Duo Custom Solutions</small>
+    </div>
+    <div class="photo-frame"><img src="https://images.pexels.com/photos/8961008/pexels-photo-8961008.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Corey Kenerly contractor" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="w wow-sec">
+  <h2>Wow potential customers with professional estimates</h2>
+  <p style="max-width:480px;margin:0 auto;color:#303657">Erpgenext's estimates software helps you stand out, stay organized, and win more work anywhere.</p>
+  <div class="wg">
+    <div>
+      <h3>Estimate on the fly</h3>
+      <p>Create professional quotes from your desk or jobsite using desktop or the <a href="mobile-app.html" style="color:var(--blue)">Erpgenext mobile app</a>.</p>
+      <h3>Look buttoned-up</h3>
+      <p>Choose polished templates, upload your logo, and match your brand colors in seconds.</p>
+    </div>
+    <div>
+      <h3>Track every approval</h3>
+      <p>See when a client views, accepts, or pays a deposit on their estimate in real time.</p>
+      <h3>One-click invoice conversion</h3>
+      <p>Once approved, convert any estimate straight into an invoice and sync to accounting.</p>
+    </div>
+    <div class="est-preview">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-family:var(--serif);font-size:20px;font-weight:400">Estimate</strong>
+        <span style="background:var(--navy);padding:4px 10px;border-radius:4px;font-size:12px">$2,632.75</span>
+      </div>
+      <div class="est-preview-in">
+        <strong>Bill to: Summit Design Lab</strong>
+        <div style="margin-top:8px;color:#4b527a">Phase 1 Architecture &amp; Scoping</div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid #eee;display:flex;justify-content:space-between"><span>Deposit Due (50%)</span><strong>$1,316.38</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cash-sec">
+  <div class="w">
+    <h2>Cash in before the job begins</h2>
+    <p style="text-align:center;color:#2f365c">Request deposits directly inside your Erpgenext estimates for healthier cash flow.</p>
+    <div class="cg" data-deposit-tabs>
+      <div>
+        <div class="dep-tab on" data-badge="✓ Deposit Approved ($1,316.38)" data-amount="$2,632.75"><b>✓ Lock in the job</b>A deposit seals the deal and gives you confidence to schedule resources immediately.</div>
+        <div class="dep-tab" data-badge="$ Upfront Deposit Requested" data-amount="$5,400.00"><b>$ Get paid upfront</b>Avoid cash flow dry spells while waiting for materials and project milestones.</div>
+        <div class="dep-tab" data-badge="✦ Customer Credit Synced" data-amount="$3,150.00"><b>✦ Less guessing games</b>View customer deposit credits and activity automatically inside your ledger.</div>
+        <div class="dep-tab" data-badge="▤ Synced to Ledger ✓" data-amount="$4,200.00"><b>▤ Skip the spreadsheets</b>Deposit payments flow automatically into your Erpgenext accounting records.</div>
+      </div>
+      <div class="dep-box">
+        <div class="dep-doc">
+          <div class="dep-doc-h"><span>ESTIMATE</span><span id="dep-preview-amount">$2,632.75</span></div>
+          <div style="padding:18px;font-size:13.5px;color:#303657">Client receives secure Pay Deposit link directly inside estimate email or PDF.</div>
+          <span class="dep-badge" id="dep-preview-badge">✓ Deposit Approved ($1,316.38)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="faq-section faq-orange">
+  <h2>Frequently<br>Asked<br>Questions</h2>
+  <div>
+    <div class="faq-controls"><button type="button" class="faq-toggle-btn" data-faq-expand>Expand all</button></div>
+    <details><summary>How do I create an estimate in Erpgenext?</summary><p>Sign in, select Create an estimate, add your customer and line items, then save and send.</p></details>
+      <details><summary>Can I convert my estimate into an invoice?</summary><p>Yes. Open any approved estimate and click Convert to invoice—all details and paid deposits carry over automatically.</p></details>
+      <details><summary>How do deposits work?</summary><p>Set a percentage or fixed deposit amount on your estimate. When your client pays online, Erpgenext records it as a customer credit.</p></details>
+      <details><summary>Can my clients access estimates online?</summary><p>Yes, clients can view, accept, and pay deposits right from a secure web link.</p></details>
+  </div>
+</section>
+
+
+<section class="cta-banner cta-blue">
+  <svg class="cta-squiggle-left" viewBox="0 0 170 110" fill="none" stroke="#e9a6ff" stroke-width="4" aria-hidden="true">
+    <path d="M0 78C34 10 130 16 104 64S18 98 78 44"/>
+  </svg>
+  <svg class="cta-squiggle" viewBox="0 0 160 100" fill="none" stroke="#ffffff" stroke-width="4" aria-hidden="true">
+    <path d="M12 0v58c0 15 16 15 16 0V0M50 0v58c0 15 16 15 16 0V0M88 0v58c0 15 16 15 16 0V0M126 0v58c0 15 16 15 16 0V0"/>
+  </svg>
+  <h2>Start sending professional<br>estimates <u>in minutes.</u></h2>
+  <a class="btn p" href="signup.html">Get started now</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="w">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-logo brand-logo--light" href="index.html">
+          <svg width="32" height="26" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#ffffff"/>
+  </svg>
+          <span class="brand-logo-text">Erpgenext</span>
+        </a>
+        <p class="footer-tagline">Unified ERP, accounting, invoicing, payments, receipts, and payroll built for growing small businesses.</p>
+        <span class="footer-bbb">✓ BBB Accredited A+</span>
+      </div>
+      <div>
+        <b>FEATURES</b>
+        <a href="accounting.html">Accounting</a>
+        <a href="invoicing.html">Invoicing</a>
+        <a href="estimates.html">Estimates</a>
+        <a href="mobile-app.html">Erpgenext app</a>
+        <a href="receipts.html">Receipts</a>
+        <a href="payments.html">Payments</a>
+        <a href="payroll.html">Payroll</a>
+        <a href="advisors.html">Advisors</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="payments.html#credit-cards">Credit card payments</a>
+        <a href="payments.html#bank-payments">Bank payments</a>
+        <a href="invoicing.html#recurring">Recurring billing</a>
+      </div>
+      <div>
+        <b>ERPGENEXT</b>
+        <a href="about.html">About Us</a>
+        <a href="about.html#careers">Careers</a>
+        <a href="about.html#press">Press</a>
+        <a href="about.html#affiliate">Become an affiliate</a>
+        <a href="about.html#sitemap">Sitemap</a>
+        <a href="dashboard.html">Live ERP Workspace</a>
+      </div>
+      <div>
+        <b>HELPFUL LINKS</b>
+        <a href="blog.html">Blog</a>
+        <a href="support.html#help-center">Help Center</a>
+        <a href="tools.html#invoice-templates">Invoice templates</a>
+        <a href="tools.html#estimate-templates">Estimate templates</a>
+        <a href="blog-accounting.html">Accounting education center</a>
+        <a href="blog-payroll.html">Payroll education center</a>
+        <a href="compare.html#quickbooks">QuickBooks alternative</a>
+        <a href="blog-entrepreneurship.html">Freelance Hub</a>
+        <a href="tax-readiness.html">Small business tax</a>
+      </div>
+      <div>
+        <b>SUPPORT &amp; TOOLS</b>
+        <a href="support.html#how-it-works">How support works</a>
+        <a href="support.html#status">System status</a>
+        <a href="tools.html#accounting-calc">Accounting calculators</a>
+        <a href="tools.html#invoice-gen">Invoicing generators</a>
+        <a href="tools.html#payroll-calc">Payroll calculators</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>Copyright © 2026 Erpgenext Inc. All Rights Reserved.</span>
+      <a href="legal.html#privacy">Privacy Policy</a>
+      <a href="legal.html#disclosures">Legal Disclosures</a>
+      <a href="legal.html#security">Security</a>
+      <a href="legal.html#licensing">Licensing</a>
+      <a href="legal.html#accessibility">Accessibility</a>
+      <a href="legal.html#social">Social Media Disclaimer</a>
+      <a href="legal.html#choices">Privacy Choices</a>
+      <a class="back-to-top" href="#top">⌃ Back to top</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
