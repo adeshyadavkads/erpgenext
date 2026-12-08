@@ -61,7 +61,7 @@ h1 {
 
 h2 {
   font-weight: 700;
-  font-size: clamp(28px, 2.9vw, 40px);
+  font-size: clamp(28px, 3vw, 40px);
   line-height: 1.15;
 }
 
@@ -104,12 +104,12 @@ button {
   background: var(--cobalt);
   color: var(--white);
   border-radius: var(--radius-btn);
-  padding: 12px 24px;
+  padding: 13.5px 24px;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  border: 1.5px solid var(--cobalt);
+  border: none;
   cursor: pointer;
   line-height: 1.2;
   white-space: nowrap;
@@ -117,7 +117,7 @@ button {
 
 .btn:hover {
   background: var(--cobalt-hover);
-  border-color: var(--cobalt-hover);
+  border: none;
   transform: translateY(-1px);
   /* box-shadow: 0 6px 18px rgba(52, 56, 245, 0.22); removed */
 }
@@ -126,6 +126,7 @@ button {
   background: var(--white);
   color: var(--cobalt);
   border: 1.5px solid var(--cobalt);
+  padding: 12px 24px;
 }
 
 .btn.o:hover {
@@ -137,18 +138,24 @@ button {
 .btn.teal {
   background: var(--teal);
   color: var(--ink);
-  border: 1.5px solid var(--teal);
+  border: none;
+  padding: 13.5px 24px;
 }
 
 .btn.teal:hover {
-  background: #10b7b2;
-  border-color: #10b7b2;
+  background: var(--teal);
+  opacity: 0.92;
+  border: none;
   /* box-shadow: 0 6px 18px rgba(19, 201, 195, 0.24); removed */
 }
 
 .btn.sm {
+  padding: 10.5px 18px;
+  font-size: 15px;
+}
+
+.btn.o.sm {
   padding: 9px 18px;
-  font-size: 14px;
 }
 
 /* Card Primitive */
@@ -163,15 +170,16 @@ button {
 .promo-bar {
   background: var(--promo-bg);
   color: var(--ink);
-  padding: 10px 24px;
+  padding: 10px 0;
   position: relative;
-  border-bottom: 1px solid #c7efe8;
+  border-bottom: 1px solid var(--border);
   z-index: 60;
 }
 
 .promo-inner {
   max-width: 1640px;
   margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -182,7 +190,8 @@ button {
 .promo-center {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  text-align: left;
   gap: 14px;
   flex: 1;
   flex-wrap: wrap;
@@ -585,7 +594,7 @@ button {
 .res-cat-link .badge-new {
   background: var(--mint);
   color: var(--success);
-  border: 1px solid #bfece4;
+  border: 1px solid var(--teal);
   font-size: 10px;
   font-weight: 700;
   padding: 2px 7px;
@@ -783,7 +792,7 @@ button {
   gap: 6px;
   background: var(--mint);
   color: var(--success);
-  border: 1px solid #c2efe6;
+  border: 1px solid var(--teal);
   border-radius: var(--radius-btn);
   padding: 5px 12px;
   font-size: 12px;
@@ -792,7 +801,7 @@ button {
 }
 
 .walkthrough-pill:hover {
-  background: #d7f6f0;
+  background: var(--promo-bg);
 }
 
 .erp-app-body {
@@ -806,7 +815,7 @@ button {
 .erp-app-sidebar {
   border-right: 1px solid var(--border);
   padding: 14px 10px;
-  background: #FCFDFE;
+  background: var(--hero-bg);
   border-radius: 0 0 0 var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -904,7 +913,7 @@ button {
 
 .erp-kpi-ic.cob { background: var(--lavender); color: var(--cobalt); }
 .erp-kpi-ic.mint { background: var(--mint); color: var(--success); }
-.erp-kpi-ic.pur { background: #F4F2FF; color: var(--cobalt); }
+.erp-kpi-ic.pur { background: var(--lavender); color: var(--cobalt); }
 
 .erp-kpi-meta small {
   display: block;
@@ -1028,7 +1037,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #D5DCEB;
+  background: var(--border);
   display: block;
 }
 
@@ -1053,8 +1062,8 @@ button {
 
 .status-chip.success { background: var(--mint); color: var(--success); }
 .status-chip.info { background: var(--lavender); color: var(--cobalt); }
-.status-chip.warn { background: #FEF6E6; color: #B47209; }
-.status-chip.err { background: #FDF0F0; color: var(--error); }
+.status-chip.warn { background: rgba(244, 166, 42, 0.16); color: var(--ink); border: 1px solid var(--warning); }
+.status-chip.err { background: rgba(224, 82, 82, 0.12); color: var(--error); }
 
 /* Blog Subnav & Cards */
 .blog-subnav {
@@ -1114,7 +1123,7 @@ button {
 
 .blog-card:hover {
   transform: translateY(-3px);
-  border-color: #cfd5eb;
+  border-color: var(--cobalt);
 }
 
 .blog-card-preview {
