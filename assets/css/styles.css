@@ -86,7 +86,7 @@ button {
 }
 
 .w {
-  max-width: 1180px;
+  max-width: 1640px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -187,7 +187,7 @@ button {
 }
 
 .promo-inner {
-  max-width: 1180px;
+  max-width: 1640px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -255,7 +255,7 @@ button {
 }
 
 .nav-wrap {
-  max-width: 1180px;
+  max-width: 1640px;
   margin: 0 auto;
   padding: 0 24px;
   height: 74px;
@@ -377,7 +377,7 @@ button {
 }
 
 .mega-inner {
-  max-width: 1140px;
+  max-width: 1640px;
   margin: 0 auto;
 }
 
@@ -1227,7 +1227,7 @@ button {
   grid-template-columns: 0.85fr 1.85fr;
   gap: 48px;
   padding: 64px 24px;
-  max-width: 1120px;
+  max-width: 1640px;
   margin: 0 auto;
 }
 
@@ -1565,7 +1565,7 @@ button {
 
 /* Footnotes */
 .fnote {
-  max-width: 980px;
+  max-width: 1640px;
   margin: 24px auto 48px;
   padding: 0 24px;
   font-size: 12.5px;
