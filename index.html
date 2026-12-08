@@ -25,15 +25,15 @@
     .hero-dash-halo-cob{position:absolute;right:24px;bottom:-22px;width:150px;height:150px;border-radius:26px;background:rgba(52,56,245,0.10);transform:rotate(12deg);z-index:0}
     .hero-dash-wrap .erp-app-window{position:relative;z-index:1}
     .hero-highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;position:relative;z-index:2}
-    .hl-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;/* box-shadow:var(--shadow); removed */display:flex;align-items:center;gap:14px;text-decoration:none}
+    .hl-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;/* box-shadow:var(--shadow); removed */display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none}
     .hl-card:hover{border-color:#cfd6ec;transform:translateY(-2px)}
-    .hl-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .hl-card .hl-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .hl-ic.c1{background:var(--lavender);color:var(--cobalt)}
     .hl-ic.c2{background:var(--mint);color:var(--success)}
     .hl-ic.c3{background:var(--lavender);color:var(--cobalt)}
     .hl-ic.c4{background:var(--mint);color:var(--teal)}
     .hl-card strong{display:block;font-family:var(--font-heading);font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.25}
-    .hl-card span{display:block;font-size:13px;color:var(--slate);margin-top:2px}
+    .hl-card > div span{display:block;font-size:13px;color:var(--slate);margin-top:2px}
     .sec-lav{background:var(--lavender);padding:76px 0}
     .sec-mint{background:var(--mint);padding:72px 0}
     .sec-white{background:var(--white);padding:76px 0}
@@ -51,28 +51,13 @@
     .ask-badges{display:flex;gap:12px;flex-shrink:0}
     .advisor-badge{background:var(--hero-bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;min-width:102px}
     .advisor-monogram{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;font-size:15px}
-    .story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}
-    .story-ui-btn{border:none;background:none;padding:0;text-align:left;cursor:pointer;width:100%}
-    .story-quote-col q{font-family:var(--font-heading);font-size:28px;font-weight:700;line-height:1.25;color:var(--ink);quotes:none;display:block}
-    .story-author{display:block;margin-top:14px;font-size:14px;color:var(--slate)}
-    .love-row{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-bottom:58px}
-    .love-row:last-child{margin-bottom:0}
-    .love-row.rev .love-media{order:2}
-    .love-copy h3{font-size:26px;margin-bottom:12px;color:var(--ink)}
-    .love-copy p{font-size:16px;margin:0 0 14px;max-width:440px;color:var(--slate)}
     .built-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
     .built-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px;/* box-shadow:var(--shadow); removed */display:flex;flex-direction:column;gap:12px}
     .built-card h3{font-size:20px;margin:0}
     .built-card p{font-size:14.5px;margin:0;color:var(--slate)}
     .built-ui-mini{background:var(--hero-bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12.5px}
     .built-card small{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:auto;padding-top:6px}
-    .cats-bar{font-size:14.5px;font-weight:600;margin-top:32px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-    .cats-bar a{color:var(--cobalt);text-decoration:none}
-    .cats-bar a:hover{text-decoration:underline}
-    .cmp-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .cmp-pills a{display:inline-block;background:var(--white);border:1.5px solid var(--border);color:var(--ink);border-radius:12px;padding:14px 20px;font-size:14px;font-weight:600;text-decoration:none;min-width:142px;text-align:left;/* box-shadow:var(--shadow); removed */}
-    .cmp-pills a:hover{border-color:var(--cobalt);color:var(--cobalt);transform:translateY(-2px)}
-    @media(max-width:960px){.hero-grid,.rg,.story-grid,.love-row,.built-grid,.hero-highlights{grid-template-columns:1fr}.love-row.rev .love-media{order:0}.ask-card{flex-direction:column;align-items:flex-start}.ask-badges{flex-wrap:wrap}}
+    @media(max-width:960px){.hero-grid,.rg,.built-grid,.hero-highlights{grid-template-columns:1fr}.hl-card{justify-content:flex-start}.ask-card{flex-direction:column;align-items:flex-start}.ask-badges{flex-wrap:wrap}}
     
   </style>
 </head>
@@ -81,11 +66,11 @@
 <div class="promo-bar">
   <div class="promo-inner">
     <div class="promo-center">
-      <span class="promo-pill">🎁 Black Friday Offer</span>
-      <span class="promo-copy">Up to 25% off Bookkeeping and up to $40 off Coaching from Erpgenext Advisors <a href="advisors.html#black-friday">→</a></span>
+      <span class="promo-pill">All-in-One ERP</span>
+      <span class="promo-copy">Manage accounting, invoicing, payments &amp; payroll from one unified workspace <a href="dashboard.html">→</a></span>
     </div>
     <div class="promo-actions">
-      <a class="btn o sm" href="advisors.html#black-friday">Learn more</a>
+      <a class="btn o sm" href="dashboard.html">Explore Live ERP</a>
     </div>
   </div>
 </div>
@@ -286,7 +271,7 @@
             <span>How support works</span>
           </a>
           <a class="mega-support-card" href="support.html#help-center">
-            <span class="sup-ic">🔍</span>
+            <span class="sup-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             <span>Help center</span>
           </a>
           <a class="mega-support-card" href="support.html#status">
@@ -347,7 +332,7 @@
         <p>The single source of truth for your business finances. Erpgenext keeps your accounting, invoicing, payments, receipts, and payroll in one unified system. Gain financial clarity and stay tax-ready year-round.</p>
         <div class="hero-actions">
           <a class="btn" href="signup.html">Get started now →</a>
-          <a class="btn o" href="dashboard.html">▶ Explore Live ERP Demo</a>
+          <a class="btn o" href="dashboard.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Explore Live ERP Demo</a>
         </div>
       </div>
 
@@ -542,240 +527,8 @@
 <section class="sec-white">
   <div class="w">
     <div class="sec-head">
-      <h2>Focus on your business, <span class="hl-cobalt">not your books</span></h2>
-    </div>
-    
-  <div class="story-grid">
-    <button class="story-ui-btn" type="button" data-video-story
-      data-name="Joshua Nadler"
-      data-role="Creative Business Owner & Erpgenext Pro Customer"
-      data-quote="Erpgenext is rock solid. So far the peace of mind alone, totally worth it."
-      data-metric="Reconciles books 4x faster"
-      data-video="https://assets.mixkit.co/videos/308/308-720.mp4">
-      
-  <div class="app-screen-card">
-    <div class="app-screen-bar">
-      <span style="display:inline-flex;align-items:center;gap:10px">
-        <span class="app-dots"><i></i><i></i><i></i></span>
-        <span>Nadler Creative Studio · Monthly Close</span>
-      </span>
-      <span class="status-chip info">▶ Watch Story</span>
-    </div>
-    <div class="app-screen-body" style="display:flex;flex-direction:column;gap:9px;background:#F8FAFF">
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Client Retainers Billed</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip info">Auto-Invoiced</span>
-          <strong style="color:#24264B">$14,600.00</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Receipts Matched via OCR</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Verified</span>
-          <strong style="color:#24264B">29 Receipts</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Bank Feed Sync Status</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Up to date</span>
-          <strong style="color:#24264B">Reconciled</strong>
-        </span>
-      </div>
-      
-    </div>
-  </div>
-    </button>
-    <div class="story-quote-col">
-      <span class="status-chip success" style="margin-bottom:14px">Reconciles books 4x faster</span>
-      <q>“Erpgenext is rock solid. So far the peace of mind alone, totally worth it.”</q>
-      <span class="story-author"><strong>Joshua Nadler</strong> · Creative Business Owner & Erpgenext Pro Customer</span>
-      <div style="margin-top:16px">
-        <button class="btn o sm" type="button" data-video-story
-          data-name="Joshua Nadler"
-          data-role="Creative Business Owner & Erpgenext Pro Customer"
-          data-quote="Erpgenext is rock solid. So far the peace of mind alone, totally worth it."
-          data-metric="Reconciles books 4x faster"
-          data-video="https://assets.mixkit.co/videos/308/308-720.mp4">▶ Watch Customer Walkthrough</button>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
-
-<section class="sec-mint">
-  <div class="w" style="text-align:center">
-    <div class="sec-head">
-      <h2>Over 350,000 small businesses trust <span class="hl-cobalt">Erpgenext</span></h2>
-      <p>Built to replace complex spreadsheets with calm, dependable clarity.</p>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-card a">
-        <small>Tatiyanna W. · TruCreates.com</small>
-        “Erpgenext makes your life a whole lot easier and takes that worry off you. I've tried QuickBooks—it's a bit more complicated and technical, and takes more time to set up.”
-      </div>
-      <div class="trust-card b">
-        <small>Eric Silverberg &amp; Eli Gladstone · Speaker Labs</small>
-        “Erpgenext's invoicing is unbeatable. In eight years, we haven't had a single unpaid invoice, thanks to how easy it is to create, send, and follow up.”
-      </div>
-      <div class="trust-card c">
-        <small>Bobbie Katherine Anthony · App Development</small>
-        “It's not just software—it gives real peace of mind. You deserve to know your taxes aren't something you have to sweat over all year.”
-      </div>
-    </div>
-    <div style="margin-top:34px"><a class="btn" href="signup.html">Get started now →</a></div>
-  </div>
-</section>
-
-<section class="sec-white">
-  <div class="w">
-    <div class="sec-head">
-      <h2>Spend more time on <span class="hl-cobalt">what you love</span></h2>
-    </div>
-
-    <div class="love-row">
-      <div class="love-media">
-        
-  <div class="app-screen-card">
-    <div class="app-screen-bar">
-      <span style="display:inline-flex;align-items:center;gap:10px">
-        <span class="app-dots"><i></i><i></i><i></i></span>
-        <span>Erpgenext Ledger · Unified Workspace</span>
-      </span>
-      <span class="status-chip success">Synced</span>
-    </div>
-    <div class="app-screen-body" style="display:flex;flex-direction:column;gap:9px;background:#F8FAFF">
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Bank Feed · Business Checking</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Matched</span>
-          <strong style="color:#24264B">+$4,200.00</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Vendor Bill · Cloud Hosting</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip info">Categorized</span>
-          <strong style="color:#24264B">−$148.00</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Profit & Loss Export</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Tax Ready</span>
-          <strong style="color:#24264B">Ready</strong>
-        </span>
-      </div>
-      
-    </div>
-  </div>
-      </div>
-      <div class="love-copy">
-        <h3>Breathe that sigh of relief</h3>
-        <p>With everything in one place, there's no need to endlessly research solutions or stare at spreadsheets. Every ERP module works together natively.</p>
-        <a href="accounting.html" style="color:var(--cobalt);font-weight:600;text-decoration:none">Explore Erpgenext Accounting →</a>
-      </div>
-    </div>
-
-    <div class="love-row rev">
-      <div class="love-media">
-        
-  <div class="app-screen-card">
-    <div class="app-screen-bar">
-      <span style="display:inline-flex;align-items:center;gap:10px">
-        <span class="app-dots"><i></i><i></i><i></i></span>
-        <span>Erpgenext Invoices · Branded Templates</span>
-      </span>
-      <span class="status-chip info">Paid 3x Faster</span>
-    </div>
-    <div class="app-screen-body" style="display:flex;flex-direction:column;gap:9px;background:#F8FAFF">
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Custom Logo & Cobalt Accent</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip info">On-Brand</span>
-          <strong style="color:#24264B">Active</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">One-Click Online Payments</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Enabled</span>
-          <strong style="color:#24264B">Cards + ACH</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Automated Due Reminders</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip warn">Scheduled</span>
-          <strong style="color:#24264B">Every 7 Days</strong>
-        </span>
-      </div>
-      
-    </div>
-  </div>
-      </div>
-      <div class="love-copy">
-        <h3>Make it without the fake it</h3>
-        <p>Built for business owners and solo founders—not just accountants. Look polished, keep your books organized, and glide through tax season.</p>
-        <a href="invoicing.html" style="color:var(--cobalt);font-weight:600;text-decoration:none">Explore Custom Invoicing →</a>
-      </div>
-    </div>
-
-    <div class="love-row">
-      <div class="love-media">
-        
-  <div class="app-screen-card">
-    <div class="app-screen-bar">
-      <span style="display:inline-flex;align-items:center;gap:10px">
-        <span class="app-dots"><i></i><i></i><i></i></span>
-        <span>Erpgenext Mobile · iOS & Android</span>
-      </span>
-      <span class="status-chip success">Real-Time Sync</span>
-    </div>
-    <div class="app-screen-body" style="display:flex;flex-direction:column;gap:9px;background:#F8FAFF">
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Receipt Snap OCR</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Uploaded</span>
-          <strong style="color:#24264B">$64.20 · Cafe Supplies</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Invoice #291291 Viewed</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip info">Instant Alert</span>
-          <strong style="color:#24264B">Client Opened Link</strong>
-        </span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
-        <span style="color:#24264B;font-weight:500">Cash Balance Snapshot</span>
-        <span style="display:inline-flex;align-items:center;gap:8px">
-          <span class="status-chip success">Live</span>
-          <strong style="color:#24264B">$50,895.00</strong>
-        </span>
-      </div>
-      
-    </div>
-  </div>
-      </div>
-      <div class="love-copy">
-        <h3>Be the wiz of your biz</h3>
-        <p>Keep tabs on your cash flow, see who owes you, and scan receipts on-the-go with our iOS and Android companion app.</p>
-        <a href="mobile-app.html" style="color:var(--cobalt);font-weight:600;text-decoration:none">Get the Erpgenext Mobile App →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-lav">
-  <div class="w">
-    <div class="sec-head">
       <h2>Built for small business owners <span class="hl-cobalt">like you</span></h2>
+      <p>Whether you bill clients monthly, collect job deposits, or reconcile receipts daily, Erpgenext adapts to your workflow.</p>
     </div>
     <div class="built-grid">
       <div class="built-card">
@@ -810,124 +563,27 @@
   </div>
 </section>
 
-<section class="sec-white">
-  <div class="w">
-    <div class="sec-head">
-      <h2>From the <span class="hl-cobalt">Erpgenext blog</span></h2>
-    </div>
-    <div class="cards-grid">
-      <a class="blog-card" href="blog-payroll.html" data-article data-category="Payroll">
-        
-  <div class="blog-card-preview mint">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip success">Payroll Run</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">Direct Deposit</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">W-2, 1099 & T4 slips synced</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:65%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:65%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:72%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:72%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:85%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:85%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>How to Run Payroll in Canada &amp; the US: A 10-Step Guide</h3><p>Run payroll cleanly from employee setup and gross pay to tax remittances and year-end forms.</p><span class="read-more">Read guide →</span></div>
-      </a>
-      <a class="blog-card" href="blog-taxes.html" data-article data-category="Small business taxes">
-        
-  <div class="blog-card-preview mint">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip success">Tax Ready</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">14 / 14 Checks</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">Receipts & Schedule C mapped</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:60%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:74%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:82%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:78%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:94%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:98%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>Payroll Year-End Checklist for Small Businesses</h3><p>Walk through 14 practical tasks from reconciliation to year-end slips and new-year setup.</p><span class="read-more">Read guide →</span></div>
-      </a>
-      <a class="blog-card" href="blog-business-planning.html" data-article data-category="Business planning">
-        
-  <div class="blog-card-preview lavender">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip info">Budget Planner</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">+18% Cash Flow</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">Budget vs. actual tracked live</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:42%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:56%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:66%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:74%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:84%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:90%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>How to build a small business budget for the new year</h3><p>Turn prior-year actuals into scenario plans, monthly revenue goals, and cash timing rules.</p><span class="read-more">Read guide →</span></div>
-      </a>
-      <a class="blog-card" href="blog-payroll.html" data-article data-category="Payroll">
-        
-  <div class="blog-card-preview mint">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip success">Payroll Run</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">Direct Deposit</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">W-2, 1099 & T4 slips synced</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:65%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:65%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:72%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:72%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:85%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:85%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>How Payroll Software Saves Time for Growing Businesses</h3><p>Cut repetitive work across payroll calculations, direct deposits, and statutory filings.</p><span class="read-more">Read guide →</span></div>
-      </a>
-      <a class="blog-card" href="blog-taxes.html" data-article data-category="Small business taxes">
-        
-  <div class="blog-card-preview mint">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip success">Tax Ready</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">14 / 14 Checks</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">Receipts & Schedule C mapped</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:60%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:74%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:82%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:78%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:94%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:98%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>2026 Year-End Tax Planning for Small Businesses</h3><p>Review books, cash flow, asset depreciation, and quarterly filing deadlines early.</p><span class="read-more">Read guide →</span></div>
-      </a>
-      <a class="blog-card" href="blog-accounting.html" data-article data-category="Bookkeeping & Accounting">
-        
-  <div class="blog-card-preview ">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="status-chip info">Accounting Ledger</span>
-      <strong style="font-family:var(--font-heading);font-size:14px;color:#24264B">$50,895 Net</strong>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #E5E9F2;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
-      <span style="font-size:12px;color:#535B70;line-height:1.35">98% transactions auto-categorized</span>
-      <span style="display:flex;align-items:flex-end;gap:4px;height:42px;width:90px;flex-shrink:0"><span style="flex:1;height:48%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:72%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:58%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:86%;background:#13C9C3;border-radius:3px 3px 0 0"></span><span style="flex:1;height:68%;background:#3438F5;border-radius:3px 3px 0 0"></span><span style="flex:1;height:92%;background:#13C9C3;border-radius:3px 3px 0 0"></span></span>
-    </div>
-  </div>
-        <div class="card-body"><h3>Small Business Accounts Payable: Manage Bills &amp; Cash</h3><p>Track vendor bills, schedule payouts cleanly, and keep cash commitments visible.</p><span class="read-more">Read guide →</span></div>
-      </a>
-    </div>
-
-    <div class="cats-bar">
-      <span>Browse by category:</span>
-      <a href="blog-accounting.html">Bookkeeping &amp; Accounting</a>
-      <a href="blog-business-planning.html">Business planning</a>
-      <a href="blog-cash-flow.html">Cash flow</a>
-      <a href="blog-entrepreneurship.html">Entrepreneurship</a>
-      <a href="blog-financial-statements.html">Financial statements</a>
-      <a href="blog-payroll.html">Payroll</a>
-      <a href="blog-taxes.html">Small business taxes</a>
-    </div>
-  </div>
-</section>
-
 <section class="sec-mint">
   <div class="w" style="text-align:center">
-    <div class="sec-head" style="margin-bottom:20px">
-      <h2>How does Erpgenext compare to other <span class="hl-cobalt">accounting software?</span></h2>
+    <div class="sec-head">
+      <h2>Over 350,000 small businesses trust <span class="hl-cobalt">Erpgenext</span></h2>
+      <p>Built to replace complex spreadsheets with calm, dependable clarity.</p>
     </div>
-    <div class="cmp-pills">
-      <a href="compare.html#honeybook">Erpgenext vs.<br>HoneyBook</a>
-      <a href="compare.html#quickbooks">Erpgenext vs.<br>QuickBooks</a>
-      <a href="compare.html#freshbooks">Erpgenext vs.<br>FreshBooks</a>
-      <a href="compare.html#zipbooks">Erpgenext vs.<br>ZipBooks</a>
-      <a href="compare.html#xero">Erpgenext vs.<br>Xero</a>
-      <a href="compare.html#sage">Erpgenext vs.<br>Sage</a>
+    <div class="trust-grid">
+      <div class="trust-card a">
+        <small>Tatiyanna W. · TruCreates.com</small>
+        “Erpgenext makes your life a whole lot easier and takes that worry off you without heavy manual setup.”
+      </div>
+      <div class="trust-card b">
+        <small>Eric Silverberg &amp; Eli Gladstone · Speaker Labs</small>
+        “Erpgenext's invoicing is unbeatable. Every quote and recurring bill gets created, sent, and paid cleanly.”
+      </div>
+      <div class="trust-card c">
+        <small>Bobbie Katherine Anthony · App Development</small>
+        “It's not just software—it gives real peace of mind. You know your books and taxes are ready all year.”
+      </div>
     </div>
+    <div style="margin-top:34px"><a class="btn" href="signup.html">Get started now →</a></div>
   </div>
 </section>
 
@@ -935,13 +591,11 @@
 <section class="faq-section">
   <h2>Frequently<br>Asked<br>Questions</h2>
   <div>
-    <div class="faq-controls"><button type="button" class="faq-toggle-btn" data-faq-expand>Expand all</button><button type="button" class="faq-toggle-btn" data-faq-collapse>Collapse all</button></div>
-    <details><summary>Is Erpgenext's software something I need to install?</summary><p>Erpgenext runs completely in your browser, so there is nothing to install. For mobile access, download our companion app on iOS and Android.</p></details>
-      <details><summary>What if I just want to try Erpgenext to see if it works for my business?</summary><p>Sign up free for the Starter Plan or test our interactive Live ERP Console immediately. Upgrade to Pro anytime for automated bank feeds and receipt OCR.</p></details>
-      <details><summary>Can I change plans easily?</summary><p>Yes. You can switch plans or add Payroll and Advisors anytime right from your Erpgenext settings.</p></details>
-      <details><summary>Is my data secure when I use Erpgenext?</summary><p>Yes. Bank connections use read-only tokens with 256-bit SSL encryption and Erpgenext is PCI-DSS Level 1 certified.</p></details>
-      <details><summary>Do you provide customer support?</summary><p>Yes! All users have 24/7 Help Center access, and Pro, Payroll, and Advisor plans include priority live chat and email support.</p></details>
-      <details><summary>Is it easy to cancel if I subscribe?</summary><p>Yes, cancel anytime from account settings; cancellation takes effect at the end of your current billing period.</p></details>
+    <div class="faq-controls"><button type="button" class="faq-toggle-btn" data-faq-expand>Expand all</button></div>
+    <details><summary>Is Erpgenext something I need to install?</summary><p>Erpgenext runs in your browser with nothing to install, plus an iOS and Android companion app for receipts and invoices on the go.</p></details>
+      <details><summary>Can I try Erpgenext before upgrading?</summary><p>Yes—start free on the Starter plan or test the interactive Live ERP Workspace immediately, then upgrade to Pro anytime.</p></details>
+      <details><summary>How does Erpgenext keep financial data secure?</summary><p>Bank feeds use read-only connections with 256-bit TLS encryption, and payments are PCI-DSS Level 1 certified.</p></details>
+      <details><summary>Can I switch plans or cancel anytime?</summary><p>Yes. You can adjust modules, add Payroll, or cancel anytime right from your workspace settings.</p></details>
   </div>
 </section>
 
@@ -966,64 +620,42 @@
           <span class="brand-logo-text">Erpgenext</span>
         </a>
         <p class="footer-tagline">Unified ERP, accounting, invoicing, payments, receipts, and payroll built for growing small businesses.</p>
-        <span class="footer-bbb">✓ BBB Accredited A+</span>
       </div>
       <div>
-        <b>FEATURES</b>
+        <b>SOLUTIONS</b>
         <a href="accounting.html">Accounting</a>
         <a href="invoicing.html">Invoicing</a>
         <a href="estimates.html">Estimates</a>
-        <a href="mobile-app.html">Erpgenext app</a>
-        <a href="receipts.html">Receipts</a>
         <a href="payments.html">Payments</a>
+        <a href="receipts.html">Receipts</a>
         <a href="payroll.html">Payroll</a>
+      </div>
+      <div>
+        <b>PLATFORM</b>
+        <a href="dashboard.html">Live ERP Workspace</a>
+        <a href="mobile-app.html">Mobile App</a>
+        <a href="integrations.html">Integrations</a>
         <a href="advisors.html">Advisors</a>
         <a href="pricing.html">Pricing</a>
-        <a href="payments.html#credit-cards">Credit card payments</a>
-        <a href="payments.html#bank-payments">Bank payments</a>
-        <a href="invoicing.html#recurring">Recurring billing</a>
+        <a href="tax-readiness.html">Tax Readiness</a>
       </div>
       <div>
-        <b>ERPGENEXT</b>
-        <a href="about.html">About Us</a>
-        <a href="about.html#careers">Careers</a>
-        <a href="about.html#press">Press</a>
-        <a href="about.html#affiliate">Become an affiliate</a>
-        <a href="about.html#sitemap">Sitemap</a>
-        <a href="dashboard.html">Live ERP Workspace</a>
-      </div>
-      <div>
-        <b>HELPFUL LINKS</b>
+        <b>RESOURCES</b>
         <a href="blog.html">Blog</a>
-        <a href="support.html#help-center">Help Center</a>
-        <a href="tools.html#invoice-templates">Invoice templates</a>
-        <a href="tools.html#estimate-templates">Estimate templates</a>
-        <a href="blog-accounting.html">Accounting education center</a>
-        <a href="blog-payroll.html">Payroll education center</a>
-        <a href="compare.html#quickbooks">QuickBooks alternative</a>
-        <a href="blog-entrepreneurship.html">Freelance Hub</a>
-        <a href="tax-readiness.html">Small business tax</a>
-      </div>
-      <div>
-        <b>SUPPORT &amp; TOOLS</b>
-        <a href="support.html#how-it-works">How support works</a>
-        <a href="support.html#status">System status</a>
-        <a href="tools.html#accounting-calc">Accounting calculators</a>
-        <a href="tools.html#invoice-gen">Invoicing generators</a>
-        <a href="tools.html#payroll-calc">Payroll calculators</a>
+        <a href="community-digest.html">Community Digest</a>
+        <a href="tools.html">Tools &amp; Calculators</a>
+        <a href="compare.html">Compare Plans</a>
+        <a href="support.html">Help Center</a>
+        <a href="about.html">About Us</a>
       </div>
     </div>
 
     <div class="footer-legal">
       <span>Copyright © 2026 Erpgenext Inc. All Rights Reserved.</span>
       <a href="legal.html#privacy">Privacy Policy</a>
-      <a href="legal.html#disclosures">Legal Disclosures</a>
       <a href="legal.html#security">Security</a>
-      <a href="legal.html#licensing">Licensing</a>
-      <a href="legal.html#accessibility">Accessibility</a>
-      <a href="legal.html#social">Social Media Disclaimer</a>
-      <a href="legal.html#choices">Privacy Choices</a>
-      <a class="back-to-top" href="#top">⌃ Back to top</a>
+      <a href="legal.html#disclosures">Disclosures</a>
+      <a class="back-to-top" href="#top">↑ Back to top</a>
     </div>
   </div>
 </footer>

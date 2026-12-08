@@ -129,6 +129,10 @@
   const heroDashBody = document.getElementById('hero-dash-body');
   const heroNavBtns = document.querySelectorAll('[data-hero-tab]');
   if (heroDashTitle && heroDashBody && heroNavBtns.length) {
+    const svg = (paths, stroke = '#3438F5', size = 16) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+    const kpiCard = (tone, stroke, paths, label, val, sub) =>
+      `<div class="erp-kpi-card"><span class="erp-kpi-ic ${tone}">${svg(paths, stroke)}</span><div class="erp-kpi-meta"><small>${label}</small><b>${val}</b><span>${sub}</span></div></div>`;
     const initialBody = heroDashBody.innerHTML;
     const views = {
       dashboard: { title: 'Dashboard', html: initialBody },
@@ -136,9 +140,10 @@
         title: 'Invoices',
         html:
           '<div class="erp-kpi-row">' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">📄</span><div class="erp-kpi-meta"><small>Paid (30d)</small><b>$18,940</b><span>94% on-time</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">⏱</span><div class="erp-kpi-meta"><small>Awaiting Pay</small><b>$4,850</b><span>3 open invoices</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">⚡</span><div class="erp-kpi-meta"><small>Avg Payout</small><b>1.4 Days</b><span>ACH &amp; Cards</span></div></div></div>' +
+          kpiCard('cob', '#3438F5', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', 'Paid (30d)', '$18,940', '94% on-time') +
+          kpiCard('mint', '#12A879', '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>', 'Awaiting Pay', '$4,850', '3 open invoices') +
+          kpiCard('pur', '#3438F5', '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', 'Avg Payout', '1.4 Days', 'ACH &amp; Cards') +
+          '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2048</strong> · Purple Daisy Studio</span><span class="status-chip success">Paid · $3,450</span></div>' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2049</strong> · Summit Design Lab</span><span class="status-chip info">Sent · $2,650</span></div>' +
@@ -148,9 +153,10 @@
         title: 'Expenses & Receipts',
         html:
           '<div class="erp-kpi-row">' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">🧾</span><div class="erp-kpi-meta"><small>OCR Matched</small><b>48</b><span>100% receipt proof</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">🏦</span><div class="erp-kpi-meta"><small>Bank Sync</small><b>$14,200</b><span>Auto-categorized</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">🛡</span><div class="erp-kpi-meta"><small>Tax Deductible</small><b>$11,640</b><span>Audit ready</span></div></div></div>' +
+          kpiCard('mint', '#12A879', '<path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><line x1="8" y1="9" x2="16" y2="9"/>', 'OCR Matched', '48', '100% receipt proof') +
+          kpiCard('cob', '#3438F5', '<rect x="3" y="10" width="18" height="11" rx="1"/><polygon points="12 2 2 8 22 8"/>', 'Bank Sync', '$14,200', 'Auto-categorized') +
+          kpiCard('pur', '#3438F5', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', 'Tax Deductible', '$11,640', 'Audit ready') +
+          '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cloud Infrastructure · Nov 28</span><strong>$420.00</strong></div>' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>The Supply Store · Receipt #991</span><strong>$234.50</strong></div>' +
@@ -160,9 +166,10 @@
         title: 'Financial Reports',
         html:
           '<div class="erp-kpi-row">' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">📊</span><div class="erp-kpi-meta"><small>Gross Margin</small><b>64.2%</b><span>↑ 3.1% vs Oct</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">✓</span><div class="erp-kpi-meta"><small>Balance Sheet</small><b>Balanced</b><span>Double-entry</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">📁</span><div class="erp-kpi-meta"><small>Tax Reserve</small><b>$2,645</b><span>On track</span></div></div></div>' +
+          kpiCard('cob', '#3438F5', '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>', 'Gross Margin', '64.2%', '↑ 3.1% vs Oct') +
+          kpiCard('mint', '#12A879', '<polyline points="20 6 9 17 4 12"/>', 'Balance Sheet', 'Balanced', 'Double-entry') +
+          kpiCard('pur', '#3438F5', '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>', 'Tax Reserve', '$2,645', 'On track') +
+          '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Profit &amp; Loss Statement (YTD)</span><span class="status-chip success">Ready to export</span></div>' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cash Flow Summary</span><span class="status-chip info">+$10,580 Net</span></div>' +
@@ -172,9 +179,10 @@
         title: 'Payroll',
         html:
           '<div class="erp-kpi-row">' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">👥</span><div class="erp-kpi-meta"><small>Team Paid</small><b>9 People</b><span>W-2 &amp; 1099</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">🏦</span><div class="erp-kpi-meta"><small>Direct Deposit</small><b>Scheduled</b><span>Nov 30 Payday</span></div></div>' +
-          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">✓</span><div class="erp-kpi-meta"><small>Tax Filings</small><b>Automated</b><span>100% accurate</span></div></div></div>' +
+          kpiCard('cob', '#3438F5', '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>', 'Team Paid', '9 People', 'W-2 &amp; 1099') +
+          kpiCard('mint', '#12A879', '<rect x="3" y="10" width="18" height="11" rx="1"/><polygon points="12 2 2 8 22 8"/>', 'Direct Deposit', 'Scheduled', 'Nov 30 Payday') +
+          kpiCard('pur', '#3438F5', '<polyline points="20 6 9 17 4 12"/>', 'Tax Filings', 'Automated', '100% accurate') +
+          '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Salaried &amp; Hourly Payroll</span><strong>$18,420.00</strong></div>' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Contractor Payouts (1099-NEC)</span><strong>$4,950.00</strong></div></div>',
@@ -311,11 +319,11 @@
         href: 'payments.html',
         html:
           '<div style="text-align:center;padding:8px 0">' +
-          '<div style="display:inline-block;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">🔒 Pay $5,600.00 Now</div>' +
+          '<div style="display:inline-flex;align-items:center;gap:8px;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">Pay $5,600.00 Now</div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">' +
-          '<div style="border:1.5px solid #3438F5;background:#F1F3FF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">💳 Credit Card<br><span style="font-weight:400;color:#535B70">1-2 days</span></div>' +
-          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">🏦 Bank ACH<br><span style="font-weight:400;color:#535B70">1% fee</span></div>' +
-          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B"> Apple Pay<br><span style="font-weight:400;color:#535B70">Instant tap</span></div></div>' +
+          '<div style="border:1.5px solid #3438F5;background:#F1F3FF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Credit Card<br><span style="font-weight:400;color:#535B70">1-2 days</span></div>' +
+          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Bank ACH<br><span style="font-weight:400;color:#535B70">1% fee</span></div>' +
+          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Apple Pay<br><span style="font-weight:400;color:#535B70">Instant tap</span></div></div>' +
           '<div style="background:#E9FAF7;color:#12A879;border-radius:8px;padding:10px;font-size:12.5px;font-weight:600">Synced automatically into your Erpgenext ledger</div></div>',
       },
       payroll: {

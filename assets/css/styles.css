@@ -95,10 +95,6 @@ button {
   color: var(--cobalt);
 }
 
-.hl-teal {
-  color: var(--teal);
-}
-
 /* Pill Buttons (30px radius) */
 .btn {
   display: inline-flex;
@@ -169,21 +165,8 @@ button {
   color: var(--ink);
   padding: 10px 24px;
   position: relative;
-  overflow: hidden;
   border-bottom: 1px solid #c7efe8;
   z-index: 60;
-}
-
-.promo-bar::before {
-  content: "";
-  position: absolute;
-  left: -30px;
-  top: -18px;
-  width: 110px;
-  height: 70px;
-  border-radius: 50%;
-  background: rgba(19, 201, 195, 0.22);
-  pointer-events: none;
 }
 
 .promo-inner {
@@ -705,7 +688,7 @@ button {
   justify-content: center;
 }
 
-.mega-support-card span {
+.mega-support-card > span:not(.sup-ic) {
   font-weight: 600;
   font-size: 13.5px;
   color: var(--ink);
@@ -1009,7 +992,7 @@ button {
   color: var(--ink);
 }
 
-.erp-float-badge span {
+.erp-float-badge > div span {
   display: block;
   font-size: 11.5px;
   color: var(--slate);
@@ -1401,8 +1384,8 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 36px;
 }
 
 .footer-grid b {
@@ -1428,24 +1411,11 @@ button {
 }
 
 .footer-tagline {
-  margin: 14px 0 18px;
+  margin: 14px 0 0;
   font-size: 14px;
   color: var(--slate);
   line-height: 1.55;
-  max-width: 250px;
-}
-
-.footer-bbb {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--mint);
-  color: var(--ink);
-  border: 1px solid #c3efe6;
-  border-radius: var(--radius-btn);
-  padding: 7px 14px;
-  font-size: 12px;
-  font-weight: 700;
+  max-width: 280px;
 }
 
 .footer-legal {
@@ -1561,20 +1531,6 @@ button {
 
 .erp-toast.show {
   display: block;
-}
-
-/* Footnotes */
-.fnote {
-  max-width: 1640px;
-  margin: 24px auto 48px;
-  padding: 0 24px;
-  font-size: 12.5px;
-  color: var(--slate);
-  line-height: 1.6;
-}
-
-.fnote p {
-  margin: 0 0 8px;
 }
 
 /* Responsive Breakpoints */
