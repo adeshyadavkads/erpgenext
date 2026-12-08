@@ -8,40 +8,21 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
 
-    .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:48px 0 56px}
-    .hero h1{font-size:48px;line-height:1.08;margin-bottom:18px;color:var(--navy)}
-    .hero p{font-size:15.5px;margin:0 0 24px;max-width:400px}
-    .pay-app{background:var(--navy);border-radius:12px;padding:24px 0 0 24px;position:relative;overflow:hidden;min-height:290px;box-shadow:var(--shadow-md)}
-    .pay-app-in{background:#fff;border-radius:10px 0 0 0;padding:20px;min-height:265px}
-    .run-pop{background:#fff;border:1.5px solid var(--blue);border-radius:10px;padding:16px;margin-top:16px;box-shadow:var(--shadow-sm);font-size:13px}
-    .simp-sec{text-align:center;padding:20px 0 64px}
-    .simp-sec h2{font-size:38px;margin:18px 0 26px;color:var(--navy)}
-    .tog{display:inline-flex;background:#e9e6f3;border-radius:8px;padding:4px;border:1px solid #cfd0f0}
-    .tog button{border:none;background:none;padding:8px 24px;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;color:var(--ink)}
-    .tog button.on{background:var(--blue);color:#fff}
-    .tri{display:grid;grid-template-columns:repeat(3,1fr);font-size:13.5px;font-weight:700;margin-bottom:36px;gap:14px}
-    .tri span{display:block;color:var(--violet);margin-bottom:4px}
-    .sg{display:grid;grid-template-columns:0.95fr 1fr 1fr;gap:28px;text-align:left;align-items:center}
-    .sg h3{font-family:var(--sans);font-weight:700;font-size:17px;margin-bottom:6px;color:var(--navy)}
-    .sg p{font-size:13.5px;margin:0 0 22px;color:#303657}
-    .pq-band{background:var(--periw);padding:52px 24px}
-    .qb-card{background:#fff;border-radius:12px;max-width:780px;margin:0 auto;padding:28px 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
-    .qb-card q{font-family:var(--serif);font-size:19px;line-height:1.35;quotes:none;display:block;color:var(--navy)}
-    .qb-card small{display:block;margin-top:14px;font-size:12px;font-weight:700}
-    .qb-card .photo-frame{height:190px}
-    .price-sec{padding:64px 0;text-align:center}
-    .price-sec h2{font-size:36px;margin-bottom:8px;color:var(--navy)}
-    .pb{border:2px solid #b79bf0;border-radius:12px;background:#fff;max-width:780px;margin:26px auto 0;padding:30px;text-align:left}
-    .pg{display:grid;grid-template-columns:0.9fr 1.8fr;gap:30px;margin-top:22px}
-    .pg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:13px}
-    .pg li{padding-left:20px;position:relative}
-    .pg li::before{content:"✓";position:absolute;left:0;color:var(--orange-hot);font-weight:700}
-    .feat-sec{background:var(--ice);padding:58px 0}
-    .fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:13.5px}
-    .fg3 ul{list-style:none;margin:0;padding:0}
-    .fg3 li{padding:0 0 14px 26px;position:relative}
-    .fg3 li::before{content:"✓";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--violet);color:#fff;font-size:10px;text-align:center;line-height:17px;font-weight:700}
-    @media(max-width:860px){.hero,.sg,.pg,.pg ul,.fg3,.qb-card,.tri{grid-template-columns:1fr}.hero h1{font-size:36px}}
+    .hero-band{background:var(--hero-bg);padding:56px 0;border-bottom:1px solid var(--border)}
+    .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:42px;align-items:center}
+    .hero p{font-size:17px;margin:16px 0 26px;max-width:430px}
+    .sec-white{background:var(--white);padding:72px 0}
+    .sec-mint{background:var(--mint);padding:72px 0}
+    .tog{display:inline-flex;background:var(--hero-bg);border:1px solid var(--border);border-radius:30px;padding:4px}
+    .tog button{border:none;background:none;padding:8px 24px;font-size:14px;font-weight:600;border-radius:30px;cursor:pointer;color:var(--slate)}
+    .tog button.on{background:var(--cobalt);color:var(--white)}
+    .sg{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px}
+    .sg-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+    .pb{border:1.5px solid var(--cobalt);border-radius:16px;background:var(--white);max-width:820px;margin:28px auto 0;padding:32px;box-shadow:var(--shadow)}
+    .pg{display:grid;grid-template-columns:0.95fr 1.75fr;gap:30px;margin-top:22px}
+    .pg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:14px}
+    .pg li{padding-left:22px;position:relative}.pg li::before{content:"✓";position:absolute;left:0;color:var(--success);font-weight:700}
+    @media(max-width:860px){.hero,.sg,.pg,.pg ul{grid-template-columns:1fr}}
     
   </style>
 </head>
@@ -49,12 +30,12 @@
 
 <div class="promo-bar">
   <div class="promo-inner">
-    <div class="promo-copy">
-      BLACK FRIDAY: UP TO 25% OFF BOOKKEEPING AND UP TO $40 OFF COACHING <span class="hl">FROM ERPGENEXT ADVISORS†</span>
+    <div class="promo-center">
+      <span class="promo-pill">🎁 Black Friday Offer</span>
+      <span class="promo-copy">Up to 25% off Bookkeeping and up to $40 off Coaching from Erpgenext Advisors <a href="advisors.html#black-friday">→</a></span>
     </div>
     <div class="promo-actions">
-      <a class="btn sm" href="advisors.html#black-friday">Learn more</a>
-      <a class="terms" href="legal.html#terms">See Terms and Conditions</a>
+      <a class="btn o sm" href="advisors.html#black-friday">Learn more</a>
     </div>
   </div>
 </div>
@@ -63,9 +44,9 @@
   <div class="nav-wrap">
     <a class="brand-logo" href="index.html" aria-label="Erpgenext Home">
       <svg width="32" height="26" viewBox="0 0 36 28" fill="none" aria-hidden="true">
-    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#1f3dff"/>
-    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#1f3dff"/>
-    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#05125f"/>
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#3438F5"/>
   </svg>
       <span class="brand-logo-text">Erpgenext</span>
     </a>
@@ -93,7 +74,7 @@
 
     <div class="nav-cta">
       <a class="btn o sm" href="login.html">Log in</a>
-      <a class="btn sm" href="signup.html">Get started now</a>
+      <a class="btn sm" href="signup.html">Get started now →</a>
     </div>
 
     <button class="mobile-toggle" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -101,7 +82,7 @@
     </button>
   </div>
 
-  <!-- Solutions Mega Menu (matches Screenshot 1) -->
+  <!-- Solutions Mega Menu -->
   <div class="mega-panel" id="mega-solutions">
     <div class="mega-inner mega-solutions-grid">
       <div>
@@ -112,7 +93,7 @@
             <span><div class="mega-item-title">Accounting</div><div class="mega-item-desc">Track income and expenses for more accurate books</div></span>
           </a>
           <a class="mega-item" href="receipts.html">
-            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6M9 12h6M9 16h4"/></svg></span>
+            <span class="mega-icon mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6M9 12h6M9 16h4"/></svg></span>
             <span><div class="mega-item-title">Receipts</div><div class="mega-item-desc">Scan and store receipts to track and organize expenses</div></span>
           </a>
           <a class="mega-item" href="mobile-app.html">
@@ -120,8 +101,8 @@
             <span><div class="mega-item-title">Mobile app</div><div class="mega-item-desc">Manage invoices, expenses, and receipts on-the-go</div></span>
           </a>
           <a class="mega-item" href="integrations.html">
-            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-            <span><div class="mega-item-title">Integrations</div><div class="mega-item-desc">Connect the tools you use to reduce manual work.</div></span>
+            <span class="mega-icon mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <span><div class="mega-item-title">Integrations</div><div class="mega-item-desc">Connect the tools you use to reduce manual work</div></span>
           </a>
         </div>
       </div>
@@ -134,7 +115,7 @@
             <span><div class="mega-item-title">Invoicing</div><div class="mega-item-desc">Send professional invoices and wow clients</div></span>
           </a>
           <a class="mega-item" href="estimates.html">
-            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+            <span class="mega-icon mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
             <span><div class="mega-item-title">Estimates &amp; Deposits</div><div class="mega-item-desc">Create estimates and collect deposits to secure projects</div></span>
           </a>
           <a class="mega-item" href="payments.html">
@@ -148,7 +129,7 @@
         <div class="mega-col-title">Pay yourself &amp; your team</div>
         <div class="mega-list">
           <a class="mega-item" href="payroll.html">
-            <span class="mega-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17a4 4 0 0 1 7 0"/></svg></span>
+            <span class="mega-icon mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17a4 4 0 0 1 7 0"/></svg></span>
             <span><div class="mega-item-title">Payroll</div><div class="mega-item-desc">Run payroll for employees or contractors with peace of mind</div></span>
           </a>
           <a class="mega-item" href="dashboard.html">
@@ -175,14 +156,14 @@
           </div>
         </div>
         <div class="mega-promo-foot">
-          <strong>Pro plan</strong>
+          <strong>Pro plan →</strong>
           <span>Look polished and save time on admin tasks</span>
         </div>
       </a>
     </div>
   </div>
 
-  <!-- Resources Mega Menu (matches Screenshot 2) -->
+  <!-- Resources Mega Menu -->
   <div class="mega-panel" id="mega-resources">
     <div class="mega-inner">
       <div class="mega-res-top">
@@ -192,13 +173,13 @@
       <div class="mega-resources-grid">
         <div class="res-cat-list">
           <a class="res-cat-link" href="community-digest.html"><span class="badge-new">NEW</span> Community Digest</a>
-          <a class="res-cat-link" href="blog-accounting.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 3v18M5 8h14M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg> Bookkeeping &amp; Accounting</a>
-          <a class="res-cat-link" href="blog-taxes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Small business taxes</a>
-          <a class="res-cat-link" href="blog-business-planning.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg> Business planning</a>
-          <a class="res-cat-link" href="blog-cash-flow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Cash flow</a>
-          <a class="res-cat-link" href="blog-financial-statements.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg> Financial statements</a>
-          <a class="res-cat-link" href="blog-entrepreneurship.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Entrepreneurship</a>
-          <a class="res-cat-link" href="blog-payroll.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0"/></svg> Payroll</a>
+          <a class="res-cat-link" href="blog-accounting.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3438F5" stroke-width="2"><path d="M12 3v18M5 8h14M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg> Bookkeeping &amp; Accounting</a>
+          <a class="res-cat-link" href="blog-taxes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3438F5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Small business taxes</a>
+          <a class="res-cat-link" href="blog-business-planning.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#13C9C3" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg> Business planning</a>
+          <a class="res-cat-link" href="blog-cash-flow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12A879" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Cash flow</a>
+          <a class="res-cat-link" href="blog-financial-statements.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3438F5" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg> Financial statements</a>
+          <a class="res-cat-link" href="blog-entrepreneurship.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#13C9C3" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Entrepreneurship</a>
+          <a class="res-cat-link" href="blog-payroll.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3438F5" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0"/></svg> Payroll</a>
         </div>
 
         <div>
@@ -229,10 +210,10 @@
 
         <div>
           <div class="res-group-head">
-            <span class="res-group-icon res-group-icon--navy"><svg width="20" height="16" viewBox="0 0 36 28" fill="none" aria-hidden="true">
-    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
-    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
-    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#ffffff"/>
+            <span class="res-group-icon res-group-icon--teal"><svg width="20" height="16" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#3438F5"/>
   </svg></span>
             <span>Compare Erpgenext</span>
           </div>
@@ -303,101 +284,100 @@
 </header>
 <main>
 
-<section class="w hero">
-  <div>
-    <h1>Payroll that pays off</h1>
-    <p>Erpgenext's payroll software is the easy, accurate way to pay employees, contractors, and yourself—synced straight into your books.</p>
-    <a class="btn or" href="signup.html?plan=payroll">Get started now</a>
-  </div>
-  <div class="pay-app">
-    <div class="pay-app-in">
-      <strong style="font-family:var(--serif);font-size:18px;color:var(--navy)">Payroll Dashboard</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:12px">
-        <div style="border:1px solid #d9dce8;border-radius:8px;padding:10px"><strong>Direct Deposit</strong><br><span style="color:#4b527a">Automated every payday</span></div>
-        <div style="border:1px solid #d9dce8;border-radius:8px;padding:10px"><strong>Tax Filings</strong><br><span style="color:#15803d">W-2 / 1099 / T4 Ready</span></div>
-      </div>
-      <div class="run-pop">
-        <strong style="display:block;margin-bottom:6px;color:var(--navy)">Run Payroll Schedule</strong>
-        ○ Every Week &nbsp; ○ Bi-Weekly &nbsp; ● Once a Month<br>
-        <a class="btn sm" href="dashboard.html" style="margin-top:10px">Preview Payroll Run</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="w simp-sec">
-  <div class="tog" data-region-toggle>
-    <button type="button" class="on" data-region="us">US</button>
-    <button type="button" data-region="ca">Canada</button>
-  </div>
-  <h2>Simplified payroll software</h2>
-  <div class="tri"><div><span>●</span>Run payroll in minutes</div><div><span>●</span>No hidden fees</div><div><span>●</span>Built for small business owners</div></div>
-  <div class="sg">
-    <div class="photo-frame" style="height:260px"><img src="https://images.pexels.com/photos/5257003/pexels-photo-5257003.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Team members paid via Erpgenext Payroll" loading="lazy"></div>
+<section class="hero-band">
+  <div class="w hero">
     <div>
-      <h3>Pay employees and contractors</h3>
-      <p data-us="Pay independent contractors and employees, and generate W-2 and 1099 forms for tax season." data-ca="Pay employees and contractors across provinces, and generate T4, T4A, and ROE forms effortlessly.">Pay independent contractors and employees, and generate W-2 and 1099 forms for tax season.</p>
-      <h3>Tax payments and filings</h3>
-      <p data-us="Erpgenext automatically pays and files your state and federal payroll taxes in supported tax-service states." data-ca="Calculate federal and provincial deductions accurately with automated CRA remittance schedules.">Erpgenext automatically pays and files your state and federal payroll taxes in supported tax-service states.</p>
+      <h1>Payroll that <span class="hl-cobalt">pays off</span></h1>
+      <p>The fast, accurate way to pay salaried employees, hourly staff, independent contractors, and yourself—synced straight to your books.</p>
+      <a class="btn" href="signup.html?plan=payroll">Try 30 Days Free →</a>
     </div>
-    <div>
-      <h3>Direct deposit &amp; journal entries</h3>
-      <p>Deposit pay directly into employee bank accounts while automatically posting payroll journal entries into accounting.</p>
-      <h3>Self-service pay stubs</h3>
-      <p>Employees securely log in anytime to view pay stubs, download tax forms, and manage banking details.</p>
+    
+  <div class="app-screen-card">
+    <div class="app-screen-bar">
+      <span style="display:inline-flex;align-items:center;gap:10px">
+        <span class="app-dots"><i></i><i></i><i></i></span>
+        <span>Payroll Run · Nov 30 Payday</span>
+      </span>
+      <span class="status-chip success">Tax Filings Automated</span>
+    </div>
+    <div class="app-screen-body" style="display:flex;flex-direction:column;gap:9px;background:#F8FAFF">
+      
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
+        <span style="color:#24264B;font-weight:500">Jordan Alvarez (W-2 Salaried)</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span class="status-chip success">Direct Deposit</span>
+          <strong style="color:#24264B">$5,400.00</strong>
+        </span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
+        <span style="color:#24264B;font-weight:500">Maya Patel (W-2 Salaried)</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span class="status-chip success">Direct Deposit</span>
+          <strong style="color:#24264B">$4,850.00</strong>
+        </span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #E5E9F2;border-radius:10px;background:#FFFFFF;font-size:13px">
+        <span style="color:#24264B;font-weight:500">Troy Styke (1099 Contractor)</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span class="status-chip info">Scheduled</span>
+          <strong style="color:#24264B">$2,150.00</strong>
+        </span>
+      </div>
+      
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec-white">
+  <div class="w" style="text-align:center">
+    <div class="tog" data-region-toggle>
+      <button type="button" class="on" data-region="us">United States</button>
+      <button type="button" data-region="ca">Canada</button>
+    </div>
+    <h2 style="margin-top:20px">Simplified <span class="hl-cobalt">payroll software</span></h2>
+    <div class="sg" style="text-align:left">
+      <div class="sg-card">
+        <h3>Pay employees &amp; contractors</h3>
+        <p data-us="Pay employees and independent contractors with automatic W-2 and 1099-NEC tax form generation." data-ca="Pay staff and contractors across provinces with automatic T4, T4A, and ROE generation.">Pay employees and independent contractors with automatic W-2 and 1099-NEC tax form generation.</p>
+      </div>
+      <div class="sg-card">
+        <h3>Tax payments &amp; direct deposit</h3>
+        <p data-us="Erpgenext calculates, transfers, and files federal and state payroll taxes automatically in supported states." data-ca="Accurate federal and provincial deduction math with scheduled CRA remittance summaries.">Erpgenext calculates, transfers, and files federal and state payroll taxes automatically in supported states.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="pq-band">
-  <div class="qb-card">
-    <div>
-      <q>“Payroll can be tedious, but Erpgenext makes it fast, reliable, and worry-free. It automates tax remittance so I can focus on what I love.”</q>
-      <small>Sarah Stockdale, Growthclass founder</small>
-    </div>
-    <div class="photo-frame"><img src="https://images.pexels.com/photos/7413915/pexels-photo-7413915.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Sarah Stockdale founder" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="w price-sec">
-  <h2>Payroll pricing</h2>
-  <p style="color:#303657">No set-up fees or hidden charges.</p>
-  <div class="pb">
-    <div style="text-align:center">
-      <div class="tog" data-region-toggle>
-        <button type="button" class="on" data-region="us">US</button>
-        <button type="button" data-region="ca">Canada</button>
+<section class="sec-mint">
+  <div class="w" style="text-align:center">
+    <h2>Payroll pricing — <span class="hl-cobalt">no hidden fees</span></h2>
+    <div class="pb" style="text-align:left">
+      <div style="text-align:center">
+        <div class="tog" data-region-toggle>
+          <button type="button" class="on" data-region="us">US</button>
+          <button type="button" data-region="ca">Canada</button>
+        </div>
       </div>
-    </div>
-    <div class="pg">
-      <div>
-        <h3 style="font-family:var(--sans);font-weight:700;font-size:20px;margin-bottom:10px;color:var(--navy)">Monthly fee</h3>
-        <p style="font-size:22px;font-weight:800;color:var(--blue);margin:0 0 8px" data-us="$40 USD base fee" data-ca="$25 CAD base fee">$40 USD base fee</p>
-        <p style="margin:0 0 4px" data-us="+ $6 per active employee" data-ca="+ $6 CAD per active employee">+ $6 per active employee</p>
-        <p style="margin:0" data-us="+ $6 per independent contractor" data-ca="+ $6 CAD per independent contractor">+ $6 per independent contractor</p>
+      <div class="pg">
+        <div>
+          <h3>Monthly fee</h3>
+          <p style="font-size:24px;font-weight:700;color:var(--cobalt);margin:10px 0" data-us="$40 USD base fee" data-ca="$25 CAD base fee">$40 USD base fee</p>
+          <p style="margin:0 0 4px" data-us="+ $6 per active employee" data-ca="+ $6 CAD per active employee">+ $6 per active employee</p>
+          <p style="margin:0" data-us="+ $6 per independent contractor" data-ca="+ $6 CAD per independent contractor">+ $6 per independent contractor</p>
+        </div>
+        <div>
+          <h3>Everything Included</h3>
+          <ul style="margin-top:10px">
+            <li>100% payroll accuracy guarantee</li>
+            <li>Unlimited free direct deposits</li>
+            <li>Employee self-service pay stub portal</li>
+            <li data-us="W-2, W-3 &amp; 1099-NEC forms" data-ca="T4, T4A &amp; ROE tax slips">W-2, W-3 &amp; 1099-NEC forms</li>
+            <li>Automatic ledger journal entries</li>
+            <li>30-day free trial for new customers</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3 style="font-family:var(--sans);font-weight:700;font-size:18px;margin-bottom:10px;color:var(--navy)">Included Details</h3>
-        <ul>
-          <li>100% payroll accuracy guarantee</li>
-          <li>Unlimited free direct deposits</li>
-          <li>Integrated employee self-service portal</li>
-          <li data-us="Automatic state &amp; IRS tax filings*" data-ca="Accurate CRA &amp; provincial calculation schedules">Automatic state &amp; IRS tax filings*</li>
-          <li data-us="Generate W-2, W-3, and 1099-NEC forms" data-ca="Generate T4, T4A, and ROE forms">Generate W-2, W-3, and 1099-NEC forms</li>
-          <li>Seamless integration with Erpgenext Accounting</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="feat-sec">
-  <div class="w">
-    <h2 style="font-family:var(--sans);font-weight:700;font-size:24px;margin-bottom:24px;color:var(--navy)">See all small business payroll features</h2>
-    <div class="fg3">
-      <ul><li>Run payroll in minutes with guided approvals</li><li>Pay both W-2/T4 staff and independent contractors</li><li>Detailed payroll expense breakdowns by employee</li></ul>
-      <ul><li>Employee portal for pay stubs &amp; year-end tax slips</li><li>Automatic statutory &amp; tax rule updates</li><li>Track PTO, vacation accruals, and reimbursements</li></ul>
-      <ul><li>Direct ERP general ledger synchronization</li><li>Priority weekday live chat support</li><li>30-day risk-free payroll trial</li></ul>
     </div>
   </div>
 </section>
@@ -407,22 +387,15 @@
   <h2>Frequently<br>Asked<br>Questions</h2>
   <div>
     <div class="faq-controls"><button type="button" class="faq-toggle-btn" data-faq-expand>Expand all</button></div>
-    <details><summary>How does the 30-day free trial work?</summary><p>New payroll customers can try Erpgenext Payroll free for 30 days before monthly base and per-person fees apply.</p></details>
-      <details><summary>Can I pay independent contractors with Erpgenext Payroll?</summary><p>Yes, track contractor payouts and generate 1099-NEC or T4A slips seamlessly.</p></details>
-      <details><summary>Does payroll sync with my accounting ledger?</summary><p>Yes, every payroll run creates clean journal entries for wages, deductions, and employer taxes automatically.</p></details>
+    <details><summary>How does the 30-day free trial work?</summary><p>Try Erpgenext Payroll free for 30 days before monthly base and per-person fees apply.</p></details>
+      <details><summary>Does payroll sync into Erpgenext Accounting?</summary><p>Yes, every run posts wages, taxes, and withholdings cleanly into your general ledger.</p></details>
   </div>
 </section>
 
 
-<section class="cta-banner cta-violet">
-  <svg class="cta-squiggle-left" viewBox="0 0 170 110" fill="none" stroke="#e9a6ff" stroke-width="4" aria-hidden="true">
-    <path d="M0 78C34 10 130 16 104 64S18 98 78 44"/>
-  </svg>
-  <svg class="cta-squiggle" viewBox="0 0 160 100" fill="none" stroke="#ffffff" stroke-width="4" aria-hidden="true">
-    <path d="M12 0v58c0 15 16 15 16 0V0M50 0v58c0 15 16 15 16 0V0M88 0v58c0 15 16 15 16 0V0M126 0v58c0 15 16 15 16 0V0"/>
-  </svg>
-  <h2><u>You're the boss.</u> Now be<br>Employee of the Month.</h2>
-  <a class="btn" href="signup.html?plan=payroll">Get started now</a>
+<section class="cta-banner ">
+  <h2><u>You're the boss.</u> Now run<br>payroll in minutes.</h2>
+  <a class="btn" href="signup.html?plan=payroll">Get started now →</a>
 </section>
 
 </main>
@@ -431,11 +404,11 @@
   <div class="w">
     <div class="footer-grid">
       <div>
-        <a class="brand-logo brand-logo--light" href="index.html">
+        <a class="brand-logo" href="index.html">
           <svg width="32" height="26" viewBox="0 0 36 28" fill="none" aria-hidden="true">
-    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
-    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#7cb8ff"/>
-    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#ffffff"/>
+    <rect x="2" y="11" width="7" height="15" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="12.5" y="5" width="7" height="21" rx="3.5" transform="skewX(-14)" fill="#13C9C3"/>
+    <rect x="23" y="2" width="7" height="24" rx="3.5" transform="skewX(-14)" fill="#3438F5"/>
   </svg>
           <span class="brand-logo-text">Erpgenext</span>
         </a>

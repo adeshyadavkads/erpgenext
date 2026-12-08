@@ -28,21 +28,16 @@
       e.preventDefault();
       e.stopPropagation();
       const isOpen = document.getElementById(id)?.classList.contains('open');
-      if (isOpen) {
-        closeAllMegas();
-      } else {
-        openMega(id);
-      }
+      if (isOpen) closeAllMegas();
+      else openMega(id);
     });
 
     if (item) {
       item.addEventListener('mouseenter', () => {
-        if (window.innerWidth > 820) openMega(id);
+        if (window.innerWidth > 860) openMega(id);
       });
       item.addEventListener('mouseleave', () => {
-        if (window.innerWidth > 820) {
-          closeTimer = setTimeout(closeAllMegas, 160);
-        }
+        if (window.innerWidth > 860) closeTimer = setTimeout(closeAllMegas, 160);
       });
     }
   });
@@ -50,16 +45,12 @@
   panels.forEach((panel) => {
     panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     panel.addEventListener('mouseleave', () => {
-      if (window.innerWidth > 820) {
-        closeTimer = setTimeout(closeAllMegas, 160);
-      }
+      if (window.innerWidth > 860) closeTimer = setTimeout(closeAllMegas, 160);
     });
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.site-header')) {
-      closeAllMegas();
-    }
+    if (!e.target.closest('.site-header')) closeAllMegas();
   });
 
   document.addEventListener('keydown', (e) => {
@@ -99,7 +90,7 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
   };
 
-  // 3. Modal helper (for Customer Video Stories & Blog Articles)
+  // 3. Light-Theme Modal Helper
   function ensureModal() {
     let backdrop = document.getElementById('erp-modal-backdrop');
     if (!backdrop) {
@@ -108,7 +99,7 @@
       backdrop.className = 'erp-modal-backdrop';
       backdrop.innerHTML =
         '<div class="erp-modal" role="dialog" aria-modal="true" aria-labelledby="erp-modal-title">' +
-        '<div class="erp-modal-head"><h3 id="erp-modal-title">Story</h3><button class="erp-modal-close" aria-label="Close modal">&times;</button></div>' +
+        '<div class="erp-modal-head"><h3 id="erp-modal-title">Preview</h3><button class="erp-modal-close" aria-label="Close modal">&times;</button></div>' +
         '<div class="erp-modal-body" id="erp-modal-body"></div></div>';
       document.body.appendChild(backdrop);
       backdrop.addEventListener('click', (e) => {
@@ -133,72 +124,129 @@
     }
   }
 
-  // Hero ERP Presentation Video Chapter Switcher
-  const heroVideo = document.getElementById('hero-erp-video');
-  const heroVideoButtons = document.querySelectorAll('[data-hero-video]');
-  if (heroVideo && heroVideoButtons.length) {
-    heroVideoButtons.forEach((btn) => {
+  // Hero Interactive ERP Dashboard Preview Tabs
+  const heroDashTitle = document.getElementById('hero-dash-title');
+  const heroDashBody = document.getElementById('hero-dash-body');
+  const heroNavBtns = document.querySelectorAll('[data-hero-tab]');
+  if (heroDashTitle && heroDashBody && heroNavBtns.length) {
+    const initialBody = heroDashBody.innerHTML;
+    const views = {
+      dashboard: { title: 'Dashboard', html: initialBody },
+      invoices: {
+        title: 'Invoices',
+        html:
+          '<div class="erp-kpi-row">' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">📄</span><div class="erp-kpi-meta"><small>Paid (30d)</small><b>$18,940</b><span>94% on-time</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">⏱</span><div class="erp-kpi-meta"><small>Awaiting Pay</small><b>$4,850</b><span>3 open invoices</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">⚡</span><div class="erp-kpi-meta"><small>Avg Payout</small><b>1.4 Days</b><span>ACH &amp; Cards</span></div></div></div>' +
+          '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2048</strong> · Purple Daisy Studio</span><span class="status-chip success">Paid · $3,450</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2049</strong> · Summit Design Lab</span><span class="status-chip info">Sent · $2,650</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span><strong>#INV-2050</strong> · Speaker Labs</span><span class="status-chip warn">Due in 3d · $2,200</span></div></div>',
+      },
+      expenses: {
+        title: 'Expenses & Receipts',
+        html:
+          '<div class="erp-kpi-row">' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">🧾</span><div class="erp-kpi-meta"><small>OCR Matched</small><b>48</b><span>100% receipt proof</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">🏦</span><div class="erp-kpi-meta"><small>Bank Sync</small><b>$14,200</b><span>Auto-categorized</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">🛡</span><div class="erp-kpi-meta"><small>Tax Deductible</small><b>$11,640</b><span>Audit ready</span></div></div></div>' +
+          '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cloud Infrastructure · Nov 28</span><strong>$420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>The Supply Store · Receipt #991</span><strong>$234.50</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Software Subscriptions · Auto-rule</span><strong>$189.00</strong></div></div>',
+      },
+      reports: {
+        title: 'Financial Reports',
+        html:
+          '<div class="erp-kpi-row">' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">📊</span><div class="erp-kpi-meta"><small>Gross Margin</small><b>64.2%</b><span>↑ 3.1% vs Oct</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">✓</span><div class="erp-kpi-meta"><small>Balance Sheet</small><b>Balanced</b><span>Double-entry</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">📁</span><div class="erp-kpi-meta"><small>Tax Reserve</small><b>$2,645</b><span>On track</span></div></div></div>' +
+          '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Profit &amp; Loss Statement (YTD)</span><span class="status-chip success">Ready to export</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cash Flow Summary</span><span class="status-chip info">+$10,580 Net</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>General Ledger CSV / PDF</span><span class="status-chip success">1-Click CPA Share</span></div></div>',
+      },
+      payroll: {
+        title: 'Payroll',
+        html:
+          '<div class="erp-kpi-row">' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic cob">👥</span><div class="erp-kpi-meta"><small>Team Paid</small><b>9 People</b><span>W-2 &amp; 1099</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic mint">🏦</span><div class="erp-kpi-meta"><small>Direct Deposit</small><b>Scheduled</b><span>Nov 30 Payday</span></div></div>' +
+          '<div class="erp-kpi-card"><span class="erp-kpi-ic pur">✓</span><div class="erp-kpi-meta"><small>Tax Filings</small><b>Automated</b><span>100% accurate</span></div></div></div>' +
+          '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Salaried &amp; Hourly Payroll</span><strong>$18,420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Contractor Payouts (1099-NEC)</span><strong>$4,950.00</strong></div></div>',
+      },
+      settings: {
+        title: 'ERP Connections',
+        html:
+          '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:10px;font-size:13px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#F8FAFF;border-radius:10px"><span><strong>Business Checking •••• 4821</strong><br><small style="color:#535B70">Plaid real-time bank feed</small></span><span class="status-chip success">Connected</span></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#F8FAFF;border-radius:10px"><span><strong>Online Payments (Cards &amp; ACH)</strong><br><small style="color:#535B70">Instant Pay Now on invoices</small></span><span class="status-chip info">Active</span></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#F8FAFF;border-radius:10px"><span><strong>Shopify &amp; Make.com Workflows</strong><br><small style="color:#535B70">Pro Plan automation</small></span><span class="status-chip success">Synced</span></div></div>',
+      },
+    };
+
+    heroNavBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        heroVideoButtons.forEach((b) => b.classList.remove('on'));
+        heroNavBtns.forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
-        const src = btn.getAttribute('data-hero-video');
-        const poster = btn.getAttribute('data-poster');
-        if (poster) heroVideo.setAttribute('poster', poster);
-        if (src && heroVideo.getAttribute('src') !== src) {
-          heroVideo.src = src;
-          heroVideo.load();
-          heroVideo.play().catch(() => {});
+        const key = btn.getAttribute('data-hero-tab');
+        const v = views[key];
+        if (v) {
+          heroDashTitle.textContent = v.title;
+          heroDashBody.innerHTML = v.html;
         }
       });
     });
   }
 
+  // Video Story & Walkthrough Modal
   document.querySelectorAll('[data-video-story]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const name = btn.getAttribute('data-name') || 'Erpgenext Customer';
-      const role = btn.getAttribute('data-role') || 'Small Business Owner';
+      const name = btn.getAttribute('data-name') || 'Erpgenext Walkthrough';
+      const role = btn.getAttribute('data-role') || 'Small Business ERP';
       const quote = btn.getAttribute('data-quote') || '';
       const metric = btn.getAttribute('data-metric') || 'Saves 8+ hours every month with Erpgenext';
-      const img = btn.getAttribute('data-img') || btn.querySelector('img')?.src || '';
-      const vid = btn.getAttribute('data-video') || 'https://assets.mixkit.co/videos/42666/42666-720.mp4';
+      const vid = btn.getAttribute('data-video') || 'https://assets.mixkit.co/videos/42648/42648-720.mp4';
       openModal(
-        name + ' — Presentation & Story',
+        name + ' — Story & Walkthrough',
         `<div style="display:flex;flex-direction:column;gap:18px">
-          <div style="border-radius:10px;overflow:hidden;background:#05125f;aspect-ratio:16/9">
-            <video src="${vid}" poster="${img}" controls autoplay muted playsinline loop style="width:100%;height:100%;object-fit:cover;display:block"></video>
+          <div style="border-radius:12px;overflow:hidden;border:1px solid #E5E9F2;background:#F8FAFF;aspect-ratio:16/9">
+            <video src="${vid}" controls autoplay muted playsinline loop style="width:100%;height:100%;object-fit:cover;display:block"></video>
           </div>
           <div>
-            <span style="display:inline-block;background:#e9f1ff;color:#1f3dff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px">${metric}</span>
-            <p style="font-family:var(--serif);font-size:21px;line-height:1.3;margin:0 0 12px;color:#05125f">“${quote}”</p>
-            <p style="margin:0 0 16px;font-size:13px;color:#4b527a"><strong>${name}</strong> · ${role}</p>
-            <a class="btn" href="signup.html">Try Erpgenext Free</a>
-            <a class="btn o" href="dashboard.html" style="margin-left:8px">Launch Live ERP Demo</a>
+            <span class="status-chip success" style="margin-bottom:10px">${metric}</span>
+            <p style="font-family:var(--font-heading);font-size:20px;font-weight:600;line-height:1.35;margin:0 0 10px;color:#24264B">“${quote}”</p>
+            <p style="margin:0 0 16px;font-size:13.5px;color:#535B70"><strong>${name}</strong> · ${role}</p>
+            <a class="btn" href="signup.html">Get started free</a>
+            <a class="btn o" href="dashboard.html" style="margin-left:8px">Open Live ERP Console</a>
           </div>
         </div>`
       );
     });
   });
 
-  // Blog card reader modal (for cards without external href or marked data-article)
+  // Blog article reader modal
   document.querySelectorAll('.blog-card[data-article]').forEach((card) => {
     card.addEventListener('click', (e) => {
       e.preventDefault();
       const title = card.querySelector('h3')?.textContent || 'Erpgenext Guide';
       const summary = card.querySelector('p')?.textContent || '';
-      const img = card.querySelector('img')?.src || '';
       const category = card.getAttribute('data-category') || 'Erpgenext Insights';
       openModal(
         category,
-        `${img ? `<img src="${img}" alt="${title}" style="width:100%;height:210px;object-fit:cover;border-radius:10px;margin-bottom:16px">` : ''}
-         <h2 style="font-size:26px;line-height:1.2;margin-bottom:12px;color:#05125f">${title}</h2>
-         <p style="font-size:15px;line-height:1.65;color:#272d4d;margin:0 0 14px">${summary}</p>
-         <p style="font-size:14.5px;line-height:1.65;color:#272d4d;margin:0 0 14px">With <strong>Erpgenext</strong>, small business teams unify general ledger accounting, automated bank reconciliation, invoicing, receipt capture, and payroll into one real-time ERP workflow—eliminating manual spreadsheet exports before month-end close.</p>
-         <div style="background:#faf6f0;border:1px solid #d9d8eb;border-radius:10px;padding:14px 16px;margin:16px 0">
-           <strong style="display:block;font-size:13px;color:#05125f;margin-bottom:6px">Key takeaways for your business:</strong>
-           <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#2f3554;line-height:1.6">
+        `<h2 style="font-size:26px;line-height:1.2;margin-bottom:12px;color:#24264B">${title}</h2>
+         <p style="font-size:15.5px;line-height:1.65;color:#535B70;margin:0 0 14px">${summary}</p>
+         <p style="font-size:15px;line-height:1.65;color:#535B70;margin:0 0 14px">With <strong>Erpgenext</strong>, small business teams unify general ledger accounting, automated bank reconciliation, invoicing, receipt capture, and payroll into one real-time ERP workflow—eliminating manual spreadsheet exports before month-end close.</p>
+         <div style="background:#F8FAFF;border:1px solid #E5E9F2;border-radius:12px;padding:16px 18px;margin:16px 0">
+           <strong style="display:block;font-size:13.5px;color:#24264B;margin-bottom:8px">Key takeaways for your team:</strong>
+           <ul style="margin:0;padding-left:18px;font-size:14px;color:#535B70;line-height:1.65">
              <li>Standardize weekly transaction categorization and receipt matching to stay audit-ready.</li>
              <li>Connect live bank feeds in Erpgenext Pro to spot cash flow gaps early.</li>
-             <li>Review your Profit &amp; Loss, Balance Sheet, and Cash Flow reports in one click.</li>
+             <li>Review Profit &amp; Loss, Balance Sheet, and Cash Flow reports in one click.</li>
            </ul>
          </div>
          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
@@ -218,15 +266,11 @@
       expandBtn.addEventListener('click', () => {
         const allOpen = Array.from(items).every((d) => d.open);
         items.forEach((d) => (d.open = collapseBtn ? true : !allOpen));
-        if (!collapseBtn) {
-          expandBtn.textContent = allOpen ? 'Expand all' : 'Collapse all';
-        }
+        if (!collapseBtn) expandBtn.textContent = allOpen ? 'Expand all' : 'Collapse all';
       });
     }
     if (collapseBtn) {
-      collapseBtn.addEventListener('click', () => {
-        items.forEach((d) => (d.open = false));
-      });
+      collapseBtn.addEventListener('click', () => items.forEach((d) => (d.open = false)));
     }
   });
 
@@ -239,51 +283,51 @@
     const previewCta = document.getElementById('reason-cta');
     const previews = {
       accounting: {
-        tag: 'Explore Accounting',
+        tag: 'Accounting Workspace',
         href: 'accounting.html',
         html:
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-size:15px;color:#05125f">General Ledger &amp; Cash Flow</strong><span style="background:#d9f7e6;color:#126e3a;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700">+$50,895 Net</span></div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:#f5f7ff;padding:10px;border-radius:8px"><small style="color:#4b527a;display:block">Cash Inflow</small><strong style="font-size:16px;color:#05125f">$122,825.00</strong></div><div style="background:#f5f7ff;padding:10px;border-radius:8px"><small style="color:#4b527a;display:block">Cash Outflow</small><strong style="font-size:16px;color:#05125f">$71,929.60</strong></div></div>' +
-          '<div style="border-top:1px solid #eceef8;padding-top:10px;font-size:12.5px;display:flex;flex-direction:column;gap:8px">' +
-          '<div style="display:flex;justify-content:space-between"><span>Nov 12 · The Supply Store</span><strong style="color:#1a9a4a">Auto-categorized ✓</strong></div>' +
-          '<div style="display:flex;justify-content:space-between"><span>Nov 10 · IT Tech Inc.</span><strong style="color:#1a9a4a">Matched to receipt ✓</strong></div>' +
-          '<div style="display:flex;justify-content:space-between"><span>Nov 08 · Studio Retainer</span><strong style="color:#1f3dff">+$4,200.00</strong></div></div>'
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">General Ledger &amp; Cash Flow</strong><span class="status-chip success">+$50,895 Net</span></div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">$122,825.00</strong></div><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">$71,929.60</strong></div></div>' +
+          '<div style="border-top:1px solid #E5E9F2;padding-top:12px;font-size:13px;display:flex;flex-direction:column;gap:8px">' +
+          '<div style="display:flex;justify-content:space-between"><span>Nov 12 · The Supply Store</span><strong style="color:#12A879">Auto-categorized ✓</strong></div>' +
+          '<div style="display:flex;justify-content:space-between"><span>Nov 10 · IT Tech Inc.</span><strong style="color:#12A879">Matched to receipt ✓</strong></div>' +
+          '<div style="display:flex;justify-content:space-between"><span>Nov 08 · Studio Retainer</span><strong style="color:#3438F5">+$4,200.00</strong></div></div>',
       },
       invoicing: {
-        tag: 'Explore Invoicing',
+        tag: 'Invoicing Builder',
         href: 'invoicing.html',
         html:
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-size:15px;color:#05125f">Invoice #INV-2048</strong><span style="background:#dce6ff;color:#1f3dff;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700">Paid in 1 day</span></div>' +
-          '<div style="border:1px solid #e3e6f5;border-radius:8px;padding:12px;margin-bottom:12px">' +
-          '<div style="font-size:12px;color:#4b527a;margin-bottom:4px">Billed to: Purple Daisy Studio</div>' +
-          '<div style="font-size:24px;font-family:var(--serif);color:#05125f">$3,450.00 USD</div></div>' +
-          '<div style="font-size:12.5px;display:flex;flex-direction:column;gap:7px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">Invoice #INV-2048</strong><span class="status-chip info">Paid in 1 day</span></div>' +
+          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:14px;margin-bottom:12px">' +
+          '<div style="font-size:12.5px;color:#535B70;margin-bottom:4px">Billed to: Purple Daisy Studio</div>' +
+          '<div style="font-size:26px;font-family:var(--font-heading);font-weight:700;color:#24264B">$3,450.00 USD</div></div>' +
+          '<div style="font-size:13px;display:flex;flex-direction:column;gap:8px">' +
           '<div style="display:flex;justify-content:space-between"><span>Brand &amp; ERP Setup</span><strong>$2,200.00</strong></div>' +
           '<div style="display:flex;justify-content:space-between"><span>Monthly Retainer</span><strong>$1,250.00</strong></div>' +
-          '<div style="margin-top:6px;background:#e9f1ff;color:#1f3dff;padding:8px 10px;border-radius:6px;font-weight:700;text-align:center">Automatic reminder &amp; Pay Now enabled</div></div>'
+          '<div style="margin-top:6px;background:#E9FAF7;color:#12A879;padding:9px 12px;border-radius:8px;font-weight:600;text-align:center">Automatic reminder &amp; Pay Now enabled</div></div>',
       },
       payments: {
-        tag: 'Explore Online Payments',
+        tag: 'Online Payments',
         href: 'payments.html',
         html:
           '<div style="text-align:center;padding:8px 0">' +
-          '<div style="display:inline-block;background:#1f3dff;color:#fff;padding:10px 22px;border-radius:99px;font-weight:700;font-size:14px;margin-bottom:14px">🔒 Pay $5,600.00 Now</div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">' +
-          '<div style="border:1.5px solid #1f3dff;background:#f4f7ff;border-radius:8px;padding:10px;font-size:11.5px;font-weight:700;color:#05125f">💳 Credit Card<br><span style="font-weight:400;color:#4b527a">1-2 days</span></div>' +
-          '<div style="border:1px solid #dfe2f0;border-radius:8px;padding:10px;font-size:11.5px;font-weight:700;color:#05125f">🏦 Bank ACH<br><span style="font-weight:400;color:#4b527a">1% fee</span></div>' +
-          '<div style="border:1px solid #dfe2f0;border-radius:8px;padding:10px;font-size:11.5px;font-weight:700;color:#05125f"> Apple Pay<br><span style="font-weight:400;color:#4b527a">Instant tap</span></div></div>' +
-          '<div style="background:#f7f8fd;border-radius:8px;padding:10px;font-size:12px;color:#36458a">Synced automatically into your Erpgenext general ledger</div></div>'
+          '<div style="display:inline-block;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">🔒 Pay $5,600.00 Now</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">' +
+          '<div style="border:1.5px solid #3438F5;background:#F1F3FF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">💳 Credit Card<br><span style="font-weight:400;color:#535B70">1-2 days</span></div>' +
+          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">🏦 Bank ACH<br><span style="font-weight:400;color:#535B70">1% fee</span></div>' +
+          '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B"> Apple Pay<br><span style="font-weight:400;color:#535B70">Instant tap</span></div></div>' +
+          '<div style="background:#E9FAF7;color:#12A879;border-radius:8px;padding:10px;font-size:12.5px;font-weight:600">Synced automatically into your Erpgenext ledger</div></div>',
       },
       payroll: {
-        tag: 'Explore Payroll',
+        tag: 'Payroll Automation',
         href: 'payroll.html',
         html:
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-size:15px;color:#05125f">November Payroll Run</strong><span style="background:#bff0c8;color:#126e3a;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700">Tax Auto-Filed ✓</span></div>' +
-          '<div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px">' +
-          '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#f7f8fd;border-radius:6px"><span>6 Salaried &amp; Hourly Employees</span><strong>$18,420.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#f7f8fd;border-radius:6px"><span>3 Contractors (1099-NEC)</span><strong>$4,950.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#e9f1ff;border-radius:6px;color:#05125f"><span>Direct Deposit Status</span><strong>Scheduled · Nov 30</strong></div></div>'
-      }
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">November Payroll Run</strong><span class="status-chip success">Tax Auto-Filed ✓</span></div>' +
+          '<div style="display:flex;flex-direction:column;gap:9px;font-size:13px">' +
+          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>6 Salaried &amp; Hourly Employees</span><strong>$18,420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>3 Contractors (1099-NEC)</span><strong>$4,950.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F1F3FF;border-radius:8px;color:#24264B"><span>Direct Deposit Status</span><strong style="color:#3438F5">Scheduled · Nov 30</strong></div></div>',
+      },
     };
 
     items.forEach((item) => {
@@ -301,7 +345,7 @@
     });
   }
 
-  // 6. Billing Toggle (Monthly / Annual) on Pricing, Receipts, Tax Readiness
+  // 6. Billing Toggle (Monthly / Annual)
   document.querySelectorAll('[data-billing-toggle]').forEach((wrap) => {
     const btns = wrap.querySelectorAll('button[data-cycle]');
     btns.forEach((btn) => {
