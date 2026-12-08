@@ -37,6 +37,7 @@
     .cp{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px;margin:28px auto 0;text-align:left}
     .cp>div{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;/* box-shadow:var(--shadow); removed */}
     .cp .pro{border:2px solid var(--cobalt)}
+    @media(max-width:1020px){.ag{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:860px){.hero,.tg,.ag,.make-box,.cp{grid-template-columns:1fr}}
     
   </style>
@@ -84,8 +85,6 @@
       <li class="nav-item"><a class="nav-link" href="tax-readiness.html">Tax Readiness</a></li>
       <li class="nav-item"><a class="nav-link" href="dashboard.html">Live ERP</a></li>
     </ul>
-
-    <div class="nav-spacer"></div>
 
     <div class="nav-cta">
       <a class="btn o sm" href="login.html">Log in</a>
@@ -263,10 +262,10 @@
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <div class="mobile-drawer-group">
-      <strong>Solutions</strong>
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <details class="mobile-drawer-group" open>
+      <summary>Solutions</summary>
       <div class="mobile-drawer-links">
         <a href="accounting.html">Accounting</a>
         <a href="invoicing.html">Invoicing</a>
@@ -274,23 +273,30 @@
         <a href="payments.html">Payments</a>
         <a href="receipts.html">Receipts</a>
         <a href="payroll.html">Payroll</a>
-        <a href="mobile-app.html">Mobile app</a>
+        <a href="mobile-app.html">Mobile App</a>
         <a href="integrations.html">Integrations</a>
       </div>
-    </div>
-    <div class="mobile-drawer-group">
-      <strong>Platform &amp; Resources</strong>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Platform</summary>
       <div class="mobile-drawer-links">
+        <a href="dashboard.html">Live ERP Workspace</a>
         <a href="advisors.html">Advisors</a>
         <a href="pricing.html">Pricing</a>
         <a href="tax-readiness.html">Tax Readiness</a>
-        <a href="dashboard.html">Live ERP Demo</a>
+      </div>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Resources &amp; Support</summary>
+      <div class="mobile-drawer-links">
         <a href="blog.html">Blog</a>
         <a href="community-digest.html">Community Digest</a>
-        <a href="compare.html">Compare Erpgenext</a>
+        <a href="tools.html">Tools &amp; Calculators</a>
+        <a href="compare.html">Compare Plans</a>
         <a href="support.html">Help Center</a>
+        <a href="about.html">About Us</a>
       </div>
-    </div>
+    </details>
     <div class="mobile-drawer-actions">
       <a class="btn o" href="login.html">Log in</a>
       <a class="btn" href="signup.html">Get started now</a>

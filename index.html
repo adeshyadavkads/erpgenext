@@ -57,7 +57,8 @@
     .built-card p{font-size:14.5px;margin:0;color:var(--slate)}
     .built-ui-mini{background:var(--hero-bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12.5px}
     .built-card small{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:auto;padding-top:6px}
-    @media(max-width:960px){.hero-grid,.rg,.built-grid,.hero-highlights{grid-template-columns:1fr}.hl-card{justify-content:flex-start}.ask-card{flex-direction:column;align-items:flex-start}.ask-badges{flex-wrap:wrap}}
+    @media(max-width:1080px){.hero-grid,.rg{grid-template-columns:1fr}.hero-highlights,.built-grid{grid-template-columns:repeat(2,1fr)}.ask-card{flex-direction:column;align-items:flex-start}.ask-badges{flex-wrap:wrap}}
+    @media(max-width:640px){.hero-highlights,.built-grid{grid-template-columns:1fr}.hl-card{justify-content:flex-start}}
     
   </style>
 </head>
@@ -104,8 +105,6 @@
       <li class="nav-item"><a class="nav-link" href="tax-readiness.html">Tax Readiness</a></li>
       <li class="nav-item"><a class="nav-link" href="dashboard.html">Live ERP</a></li>
     </ul>
-
-    <div class="nav-spacer"></div>
 
     <div class="nav-cta">
       <a class="btn o sm" href="login.html">Log in</a>
@@ -283,10 +282,10 @@
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <div class="mobile-drawer-group">
-      <strong>Solutions</strong>
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <details class="mobile-drawer-group" open>
+      <summary>Solutions</summary>
       <div class="mobile-drawer-links">
         <a href="accounting.html">Accounting</a>
         <a href="invoicing.html">Invoicing</a>
@@ -294,23 +293,30 @@
         <a href="payments.html">Payments</a>
         <a href="receipts.html">Receipts</a>
         <a href="payroll.html">Payroll</a>
-        <a href="mobile-app.html">Mobile app</a>
+        <a href="mobile-app.html">Mobile App</a>
         <a href="integrations.html">Integrations</a>
       </div>
-    </div>
-    <div class="mobile-drawer-group">
-      <strong>Platform &amp; Resources</strong>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Platform</summary>
       <div class="mobile-drawer-links">
+        <a href="dashboard.html">Live ERP Workspace</a>
         <a href="advisors.html">Advisors</a>
         <a href="pricing.html">Pricing</a>
         <a href="tax-readiness.html">Tax Readiness</a>
-        <a href="dashboard.html">Live ERP Demo</a>
+      </div>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Resources &amp; Support</summary>
+      <div class="mobile-drawer-links">
         <a href="blog.html">Blog</a>
         <a href="community-digest.html">Community Digest</a>
-        <a href="compare.html">Compare Erpgenext</a>
+        <a href="tools.html">Tools &amp; Calculators</a>
+        <a href="compare.html">Compare Plans</a>
         <a href="support.html">Help Center</a>
+        <a href="about.html">About Us</a>
       </div>
-    </div>
+    </details>
     <div class="mobile-drawer-actions">
       <a class="btn o" href="login.html">Log in</a>
       <a class="btn" href="signup.html">Get started now</a>
@@ -479,7 +485,7 @@
             <strong style="font-size:15px;color:#24264B">General Ledger &amp; Cash Flow</strong>
             <span class="status-chip success">+$50,895 Net</span>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div class="reason-kpi-2">
             <div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">$122,825.00</strong></div>
             <div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">$71,929.60</strong></div>
           </div>

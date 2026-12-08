@@ -27,7 +27,10 @@
     .erp-form-inline{display:flex;gap:10px;flex-wrap:wrap;background:var(--hero-bg);padding:14px;border-radius:12px;margin-bottom:18px;border:1px solid var(--border)}
     .erp-form-inline input,.erp-form-inline select{padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;background:var(--white)}
     .erp-pane{display:none}.erp-pane.on{display:block}
-    @media(max-width:860px){.erp-shell,.kpi-grid,.erp-charts-row{grid-template-columns:1fr}.erp-side{position:static;display:flex;overflow-x:auto;gap:6px}.erp-tab-btn{width:auto;white-space:nowrap}}
+    .erp-side-tabs{display:flex;flex-direction:column}
+    @media(max-width:1080px){.erp-shell{grid-template-columns:1fr}.erp-side{position:static}.erp-side-tabs{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}.erp-tab-btn{width:auto;white-space:nowrap;margin-bottom:0}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:860px){.erp-charts-row{grid-template-columns:1fr}}
+    @media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.erp-form-inline{flex-direction:column;align-items:stretch}.erp-form-inline input,.erp-form-inline select{width:100%!important}}
     
   </style>
 </head>
@@ -74,8 +77,6 @@
       <li class="nav-item"><a class="nav-link" href="tax-readiness.html">Tax Readiness</a></li>
       <li class="nav-item"><a class="nav-link active" href="dashboard.html">Live ERP</a></li>
     </ul>
-
-    <div class="nav-spacer"></div>
 
     <div class="nav-cta">
       <a class="btn o sm" href="login.html">Log in</a>
@@ -253,10 +254,10 @@
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <div class="mobile-drawer-group">
-      <strong>Solutions</strong>
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <details class="mobile-drawer-group" open>
+      <summary>Solutions</summary>
       <div class="mobile-drawer-links">
         <a href="accounting.html">Accounting</a>
         <a href="invoicing.html">Invoicing</a>
@@ -264,23 +265,30 @@
         <a href="payments.html">Payments</a>
         <a href="receipts.html">Receipts</a>
         <a href="payroll.html">Payroll</a>
-        <a href="mobile-app.html">Mobile app</a>
+        <a href="mobile-app.html">Mobile App</a>
         <a href="integrations.html">Integrations</a>
       </div>
-    </div>
-    <div class="mobile-drawer-group">
-      <strong>Platform &amp; Resources</strong>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Platform</summary>
       <div class="mobile-drawer-links">
+        <a href="dashboard.html">Live ERP Workspace</a>
         <a href="advisors.html">Advisors</a>
         <a href="pricing.html">Pricing</a>
         <a href="tax-readiness.html">Tax Readiness</a>
-        <a href="dashboard.html">Live ERP Demo</a>
+      </div>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Resources &amp; Support</summary>
+      <div class="mobile-drawer-links">
         <a href="blog.html">Blog</a>
         <a href="community-digest.html">Community Digest</a>
-        <a href="compare.html">Compare Erpgenext</a>
+        <a href="tools.html">Tools &amp; Calculators</a>
+        <a href="compare.html">Compare Plans</a>
         <a href="support.html">Help Center</a>
+        <a href="about.html">About Us</a>
       </div>
-    </div>
+    </details>
     <div class="mobile-drawer-actions">
       <a class="btn o" href="login.html">Log in</a>
       <a class="btn" href="signup.html">Get started now</a>
@@ -292,11 +300,13 @@
 <div class="erp-shell">
   <aside class="erp-side">
     <div class="erp-side-title">Erpgenext ERP Workspace</div>
+    <div class="erp-side-tabs">
     <button class="erp-tab-btn on" data-erp-pane="pane-overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Overview</button>
     <button class="erp-tab-btn" data-erp-pane="pane-ledger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> General Ledger</button>
     <button class="erp-tab-btn" data-erp-pane="pane-invoices"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Invoices &amp; Quotes</button>
     <button class="erp-tab-btn" data-erp-pane="pane-payroll"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Payroll Run</button>
     <button class="erp-tab-btn" data-erp-pane="pane-tax"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Tax Readiness</button>
+    </div>
     <div style="margin-top:18px;padding:14px;background:var(--mint);border:1px solid var(--teal);border-radius:12px;font-size:12.5px;color:var(--ink)">
       <strong style="display:block;margin-bottom:4px">Interactive Demo</strong>
       Updates save locally in your browser.
@@ -336,7 +346,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <strong>Expense Breakdown</strong><span class="status-chip success">Auto-OCR</span>
           </div>
-          <div style="display:flex;align-items:center;gap:18px;margin-top:8px">
+          <div style="display:flex;align-items:center;gap:18px;margin-top:8px;flex-wrap:wrap">
             <div class="mega-donut" style="width:94px;height:94px"></div>
             <div style="font-size:13px;display:flex;flex-direction:column;gap:6px">
               <span>● Payroll (42%)</span>
@@ -357,10 +367,12 @@
         <select id="tx-type"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select>
         <button class="btn sm" type="submit">+ Add Transaction</button>
       </form>
+      <div class="table-scroll">
       <table class="erp-table">
         <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr></thead>
         <tbody id="tx-tbody"></tbody>
       </table>
+      </div>
     </div>
 
     <div class="erp-pane" id="pane-invoices">
@@ -371,15 +383,18 @@
         <select id="inv-status"><option value="Sent">Sent</option><option value="Paid">Paid</option></select>
         <button class="btn sm" type="submit">+ Create Invoice</button>
       </form>
+      <div class="table-scroll">
       <table class="erp-table">
         <thead><tr><th>Invoice #</th><th>Customer</th><th>Status</th><th>Amount</th><th>Action</th></tr></thead>
         <tbody id="inv-tbody"></tbody>
       </table>
+      </div>
     </div>
 
     <div class="erp-pane" id="pane-payroll">
       <h2 style="font-size:28px;margin-bottom:10px">Payroll Schedule</h2>
       <p style="color:var(--slate);margin-bottom:18px">Next Payday: Nov 30, 2026 · Direct Deposit &amp; Tax Filings Automated</p>
+      <div class="table-scroll">
       <table class="erp-table">
         <thead><tr><th>Team Member</th><th>Type</th><th>Gross Pay</th><th>Status</th></tr></thead>
         <tbody>
@@ -388,6 +403,7 @@
           <tr><td><strong>Troy Styke</strong></td><td>1099 Contractor</td><td>$2,150.00</td><td><span class="status-chip info">Scheduled</span></td></tr>
         </tbody>
       </table>
+      </div>
       <div style="margin-top:20px"><button class="btn" type="button" onclick="window.erpToast('Payroll approved! Direct deposits & tax filings queued.')">Approve &amp; Run Payroll ($12,400)</button></div>
     </div>
 

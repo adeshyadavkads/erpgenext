@@ -34,10 +34,10 @@
 
     if (item) {
       item.addEventListener('mouseenter', () => {
-        if (window.innerWidth > 860) openMega(id);
+        if (window.innerWidth > 1080) openMega(id);
       });
       item.addEventListener('mouseleave', () => {
-        if (window.innerWidth > 860) closeTimer = setTimeout(closeAllMegas, 160);
+        if (window.innerWidth > 1080) closeTimer = setTimeout(closeAllMegas, 160);
       });
     }
   });
@@ -45,27 +45,47 @@
   panels.forEach((panel) => {
     panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     panel.addEventListener('mouseleave', () => {
-      if (window.innerWidth > 860) closeTimer = setTimeout(closeAllMegas, 160);
+      if (window.innerWidth > 1080) closeTimer = setTimeout(closeAllMegas, 160);
     });
   });
 
+  const mobileToggle = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  function closeMobileDrawer() {
+    if (mobileDrawer && mobileToggle) {
+      mobileDrawer.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.site-header')) closeAllMegas();
+    if (!e.target.closest('.site-header')) {
+      closeAllMegas();
+      closeMobileDrawer();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllMegas();
+      closeMobileDrawer();
       closeModal();
     }
   });
 
-  const mobileToggle = document.getElementById('mobile-menu-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1080) closeMobileDrawer();
+    else closeAllMegas();
+  });
+
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener('click', () => {
+      closeAllMegas();
       const open = mobileDrawer.classList.toggle('open');
       mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileDrawer);
     });
   }
 
@@ -295,7 +315,7 @@
         href: 'accounting.html',
         html:
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">General Ledger &amp; Cash Flow</strong><span class="status-chip success">+$50,895 Net</span></div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">$122,825.00</strong></div><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">$71,929.60</strong></div></div>' +
+          '<div class="reason-kpi-2"><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">$122,825.00</strong></div><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">$71,929.60</strong></div></div>' +
           '<div style="border-top:1px solid #E5E9F2;padding-top:12px;font-size:13px;display:flex;flex-direction:column;gap:8px">' +
           '<div style="display:flex;justify-content:space-between"><span>Nov 12 · The Supply Store</span><strong style="color:#12A879">Auto-categorized ✓</strong></div>' +
           '<div style="display:flex;justify-content:space-between"><span>Nov 10 · IT Tech Inc.</span><strong style="color:#12A879">Matched to receipt ✓</strong></div>' +
@@ -320,7 +340,7 @@
         html:
           '<div style="text-align:center;padding:8px 0">' +
           '<div style="display:inline-flex;align-items:center;gap:8px;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">Pay $5,600.00 Now</div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">' +
+          '<div class="reason-pay-3">' +
           '<div style="border:1.5px solid #3438F5;background:#F1F3FF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Credit Card<br><span style="font-weight:400;color:#535B70">1-2 days</span></div>' +
           '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Bank ACH<br><span style="font-weight:400;color:#535B70">1% fee</span></div>' +
           '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Apple Pay<br><span style="font-weight:400;color:#535B70">Instant tap</span></div></div>' +

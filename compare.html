@@ -64,8 +64,6 @@
       <li class="nav-item"><a class="nav-link" href="dashboard.html">Live ERP</a></li>
     </ul>
 
-    <div class="nav-spacer"></div>
-
     <div class="nav-cta">
       <a class="btn o sm" href="login.html">Log in</a>
       <a class="btn sm" href="signup.html">Get started now →</a>
@@ -242,10 +240,10 @@
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <div class="mobile-drawer-group">
-      <strong>Solutions</strong>
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <details class="mobile-drawer-group" open>
+      <summary>Solutions</summary>
       <div class="mobile-drawer-links">
         <a href="accounting.html">Accounting</a>
         <a href="invoicing.html">Invoicing</a>
@@ -253,23 +251,30 @@
         <a href="payments.html">Payments</a>
         <a href="receipts.html">Receipts</a>
         <a href="payroll.html">Payroll</a>
-        <a href="mobile-app.html">Mobile app</a>
+        <a href="mobile-app.html">Mobile App</a>
         <a href="integrations.html">Integrations</a>
       </div>
-    </div>
-    <div class="mobile-drawer-group">
-      <strong>Platform &amp; Resources</strong>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Platform</summary>
       <div class="mobile-drawer-links">
+        <a href="dashboard.html">Live ERP Workspace</a>
         <a href="advisors.html">Advisors</a>
         <a href="pricing.html">Pricing</a>
         <a href="tax-readiness.html">Tax Readiness</a>
-        <a href="dashboard.html">Live ERP Demo</a>
+      </div>
+    </details>
+    <details class="mobile-drawer-group">
+      <summary>Resources &amp; Support</summary>
+      <div class="mobile-drawer-links">
         <a href="blog.html">Blog</a>
         <a href="community-digest.html">Community Digest</a>
-        <a href="compare.html">Compare Erpgenext</a>
+        <a href="tools.html">Tools &amp; Calculators</a>
+        <a href="compare.html">Compare Plans</a>
         <a href="support.html">Help Center</a>
+        <a href="about.html">About Us</a>
       </div>
-    </div>
+    </details>
     <div class="mobile-drawer-actions">
       <a class="btn o" href="login.html">Log in</a>
       <a class="btn" href="signup.html">Get started now</a>
@@ -297,10 +302,12 @@
   <div class="cmp-card">
     <h2 id="cmp-heading" style="font-size:32px;margin-bottom:8px">Erpgenext vs. QuickBooks Online</h2>
     <p id="cmp-sub" style="margin:0 0 18px">92% of owners who switched from QuickBooks agree Erpgenext offers better value and clarity.</p>
+    <div class="table-scroll">
     <table class="cmp-table">
       <thead><tr><th>Capability</th><th>Erpgenext</th><th id="cmp-rival">QuickBooks</th></tr></thead>
       <tbody id="cmp-rows"></tbody>
     </table>
+    </div>
     <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn" href="signup.html">Switch to Erpgenext Free →</a>
       <a class="btn o" href="advisors.html">Get Migration Help</a>
