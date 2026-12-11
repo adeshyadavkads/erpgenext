@@ -160,27 +160,27 @@
         title: 'Invoices',
         html:
           '<div class="erp-kpi-row">' +
-          kpiCard('cob', '#3438F5', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', 'Paid (30d)', '$18,940', '94% on-time') +
-          kpiCard('mint', '#12A879', '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>', 'Awaiting Pay', '$4,850', '3 open invoices') +
+          kpiCard('cob', '#3438F5', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', 'Paid (30d)', '₹18,940', '94% on-time') +
+          kpiCard('mint', '#12A879', '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>', 'Awaiting Pay', '₹4,850', '3 open invoices') +
           kpiCard('pur', '#3438F5', '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', 'Avg Payout', '1.4 Days', 'ACH &amp; Cards') +
           '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2048</strong> · Purple Daisy Studio</span><span class="status-chip success">Paid · $3,450</span></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2049</strong> · Summit Design Lab</span><span class="status-chip info">Sent · $2,650</span></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span><strong>#INV-2050</strong> · Speaker Labs</span><span class="status-chip warn">Due in 3d · $2,200</span></div></div>',
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2048</strong> · Purple Daisy Studio</span><span class="status-chip success">Paid · ₹3,450</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span><strong>#INV-2049</strong> · Summit Design Lab</span><span class="status-chip info">Sent · ₹2,650</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span><strong>#INV-2050</strong> · Speaker Labs</span><span class="status-chip warn">Due in 3d · ₹2,200</span></div></div>',
       },
       expenses: {
         title: 'Expenses & Receipts',
         html:
           '<div class="erp-kpi-row">' +
           kpiCard('mint', '#12A879', '<path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><line x1="8" y1="9" x2="16" y2="9"/>', 'OCR Matched', '48', '100% receipt proof') +
-          kpiCard('cob', '#3438F5', '<rect x="3" y="10" width="18" height="11" rx="1"/><polygon points="12 2 2 8 22 8"/>', 'Bank Sync', '$14,200', 'Auto-categorized') +
-          kpiCard('pur', '#3438F5', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', 'Tax Deductible', '$11,640', 'Audit ready') +
+          kpiCard('cob', '#3438F5', '<rect x="3" y="10" width="18" height="11" rx="1"/><polygon points="12 2 2 8 22 8"/>', 'Bank Sync', '₹14,200', 'Auto-categorized') +
+          kpiCard('pur', '#3438F5', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', 'Tax Deductible', '₹11,640', 'Audit ready') +
           '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cloud Infrastructure · Nov 28</span><strong>$420.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>The Supply Store · Receipt #991</span><strong>$234.50</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Software Subscriptions · Auto-rule</span><strong>$189.00</strong></div></div>',
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cloud Infrastructure · Nov 28</span><strong>₹420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>The Supply Store · Receipt #991</span><strong>₹234.50</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Software Subscriptions · Auto-rule</span><strong>₹189.00</strong></div></div>',
       },
       reports: {
         title: 'Financial Reports',
@@ -188,11 +188,11 @@
           '<div class="erp-kpi-row">' +
           kpiCard('cob', '#3438F5', '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>', 'Gross Margin', '64.2%', '↑ 3.1% vs Oct') +
           kpiCard('mint', '#12A879', '<polyline points="20 6 9 17 4 12"/>', 'Balance Sheet', 'Balanced', 'Double-entry') +
-          kpiCard('pur', '#3438F5', '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>', 'Tax Reserve', '$2,645', 'On track') +
+          kpiCard('pur', '#3438F5', '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>', 'Tax Reserve', '₹2,645', 'On track') +
           '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Profit &amp; Loss Statement (YTD)</span><span class="status-chip success">Ready to export</span></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cash Flow Summary</span><span class="status-chip info">+$10,580 Net</span></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Cash Flow Summary</span><span class="status-chip info">+₹10,580 Net</span></div>' +
           '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>General Ledger CSV / PDF</span><span class="status-chip success">1-Click CPA Share</span></div></div>',
       },
       payroll: {
@@ -204,8 +204,8 @@
           kpiCard('pur', '#3438F5', '<polyline points="20 6 9 17 4 12"/>', 'Tax Filings', 'Automated', '100% accurate') +
           '</div>' +
           '<div class="erp-chart-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Salaried &amp; Hourly Payroll</span><strong>$18,420.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Contractor Payouts (1099-NEC)</span><strong>$4,950.00</strong></div></div>',
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #E5E9F2"><span>Salaried &amp; Hourly Payroll</span><strong>₹18,420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:6px 4px"><span>Contractor Payouts (1099-NEC)</span><strong>₹4,950.00</strong></div></div>',
       },
       settings: {
         title: 'ERP Connections',
@@ -314,12 +314,12 @@
         tag: 'Accounting Workspace',
         href: 'accounting.html',
         html:
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">General Ledger &amp; Cash Flow</strong><span class="status-chip success">+$50,895 Net</span></div>' +
-          '<div class="reason-kpi-2"><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">$122,825.00</strong></div><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">$71,929.60</strong></div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">General Ledger &amp; Cash Flow</strong><span class="status-chip success">+₹50,895 Net</span></div>' +
+          '<div class="reason-kpi-2"><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Inflow</small><strong style="font-size:17px;color:#24264B">₹122,825.00</strong></div><div style="background:#F8FAFF;border:1px solid #E5E9F2;padding:12px;border-radius:10px"><small style="color:#535B70;display:block">Cash Outflow</small><strong style="font-size:17px;color:#24264B">₹71,929.60</strong></div></div>' +
           '<div style="border-top:1px solid #E5E9F2;padding-top:12px;font-size:13px;display:flex;flex-direction:column;gap:8px">' +
           '<div style="display:flex;justify-content:space-between"><span>Nov 12 · The Supply Store</span><strong style="color:#12A879">Auto-categorized ✓</strong></div>' +
           '<div style="display:flex;justify-content:space-between"><span>Nov 10 · IT Tech Inc.</span><strong style="color:#12A879">Matched to receipt ✓</strong></div>' +
-          '<div style="display:flex;justify-content:space-between"><span>Nov 08 · Studio Retainer</span><strong style="color:#3438F5">+$4,200.00</strong></div></div>',
+          '<div style="display:flex;justify-content:space-between"><span>Nov 08 · Studio Retainer</span><strong style="color:#3438F5">+₹4,200.00</strong></div></div>',
       },
       invoicing: {
         tag: 'Invoicing Builder',
@@ -328,10 +328,10 @@
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">Invoice #INV-2048</strong><span class="status-chip info">Paid in 1 day</span></div>' +
           '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:14px;margin-bottom:12px">' +
           '<div style="font-size:12.5px;color:#535B70;margin-bottom:4px">Billed to: Purple Daisy Studio</div>' +
-          '<div style="font-size:26px;font-family:var(--font-heading);font-weight:700;color:#24264B">$3,450.00 USD</div></div>' +
+          '<div style="font-size:26px;font-family:var(--font-heading);font-weight:700;color:#24264B">₹3,450.00 INR</div></div>' +
           '<div style="font-size:13px;display:flex;flex-direction:column;gap:8px">' +
-          '<div style="display:flex;justify-content:space-between"><span>Brand &amp; ERP Setup</span><strong>$2,200.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between"><span>Monthly Retainer</span><strong>$1,250.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between"><span>Brand &amp; ERP Setup</span><strong>₹2,200.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between"><span>Monthly Retainer</span><strong>₹1,250.00</strong></div>' +
           '<div style="margin-top:6px;background:#E9FAF7;color:#12A879;padding:9px 12px;border-radius:8px;font-weight:600;text-align:center">Automatic reminder &amp; Pay Now enabled</div></div>',
       },
       payments: {
@@ -339,7 +339,7 @@
         href: 'payments.html',
         html:
           '<div style="text-align:center;padding:8px 0">' +
-          '<div style="display:inline-flex;align-items:center;gap:8px;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">Pay $5,600.00 Now</div>' +
+          '<div style="display:inline-flex;align-items:center;gap:8px;background:#3438F5;color:#fff;padding:11px 24px;border-radius:30px;font-weight:600;font-size:14.5px;margin-bottom:16px">Pay ₹5,600.00 Now</div>' +
           '<div class="reason-pay-3">' +
           '<div style="border:1.5px solid #3438F5;background:#F1F3FF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Credit Card<br><span style="font-weight:400;color:#535B70">1-2 days</span></div>' +
           '<div style="border:1px solid #E5E9F2;background:#F8FAFF;border-radius:10px;padding:11px;font-size:12px;font-weight:600;color:#24264B">Bank ACH<br><span style="font-weight:400;color:#535B70">1% fee</span></div>' +
@@ -352,8 +352,8 @@
         html:
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:15px;color:#24264B">November Payroll Run</strong><span class="status-chip success">Tax Auto-Filed ✓</span></div>' +
           '<div style="display:flex;flex-direction:column;gap:9px;font-size:13px">' +
-          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>6 Salaried &amp; Hourly Employees</span><strong>$18,420.00</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>3 Contractors (1099-NEC)</span><strong>$4,950.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>6 Salaried &amp; Hourly Employees</span><strong>₹18,420.00</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F8FAFF;border:1px solid #E5E9F2;border-radius:8px"><span>3 Contractors (1099-NEC)</span><strong>₹4,950.00</strong></div>' +
           '<div style="display:flex;justify-content:space-between;padding:10px 12px;background:#F1F3FF;border-radius:8px;color:#24264B"><span>Direct Deposit Status</span><strong style="color:#3438F5">Scheduled · Nov 30</strong></div></div>',
       },
     };
@@ -417,7 +417,7 @@
         tabs.forEach((x) => x.classList.remove('on'));
         t.classList.add('on');
         if (badge) badge.textContent = t.getAttribute('data-badge') || '⊕ Request deposit';
-        if (amount) amount.textContent = t.getAttribute('data-amount') || '$2,632.75';
+        if (amount) amount.textContent = t.getAttribute('data-amount') || '₹2,632.75';
       });
     });
   }

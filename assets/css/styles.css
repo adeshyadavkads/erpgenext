@@ -1225,6 +1225,78 @@ button {
   gap: 22px;
 }
 
+.erp-module-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.erp-module-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobalt);
+}
+
+.erp-module-card h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+
+.erp-module-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--slate);
+  line-height: 1.5;
+}
+
+.indian-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 24px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.indian-ops-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.indian-ops-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .indian-ops-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .blog-card {
   background: var(--white);
   border: 1px solid var(--border);

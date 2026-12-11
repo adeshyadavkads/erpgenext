@@ -396,9 +396,9 @@
 <section class="w tools-2" style="padding:52px 24px" id="accounting-calc">
   <div class="ui-card" style="padding:28px">
     <h2 style="font-size:26px;margin-bottom:14px">Profit &amp; Tax Reserve Calculator</h2>
-    <label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:6px">Monthly Gross Revenue ($)</label>
+    <label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:6px">Monthly Gross Revenue (₹)</label>
     <input id="calc-rev" type="number" value="18000" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:12px">
-    <label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:6px">Monthly Business Expenses ($)</label>
+    <label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:6px">Monthly Business Expenses (₹)</label>
     <input id="calc-exp" type="number" value="7200" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:12px">
     <label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:6px">Estimated Tax Set-Aside (%)</label>
     <input id="calc-tax" type="number" value="25" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:16px">
@@ -446,7 +446,7 @@ Authorization: Bearer erpgx_live_key
     var e=Number(document.getElementById('calc-exp').value)||0;
     var t=Number(document.getElementById('calc-tax').value)||0;
     var net=r-e, margin=r?((net/r)*100).toFixed(1):0, tax=Math.max(0,net*(t/100));
-    document.getElementById('calc-out').innerHTML='<strong>Net Profit:</strong> $'+net.toLocaleString()+' ('+margin+'% margin)<br><strong>Suggested Tax Set-Aside:</strong> $'+Math.round(tax).toLocaleString()+'/mo<br><strong>Take-Home After Tax:</strong> $'+Math.round(net-tax).toLocaleString()+'/mo';
+    document.getElementById('calc-out').innerHTML='<strong>Net Profit:</strong> ₹'+net.toLocaleString()+' ('+margin+'% margin)<br><strong>Suggested Tax Set-Aside:</strong> ₹'+Math.round(tax).toLocaleString()+'/mo<br><strong>Take-Home After Tax:</strong> ₹'+Math.round(net-tax).toLocaleString()+'/mo';
   }
   ['calc-rev','calc-exp','calc-tax'].forEach(function(id){document.getElementById(id).addEventListener('input',upd)});
   upd();

@@ -440,10 +440,10 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi"><small>Cash Inflow (YTD)</small><strong id="kpi-inflow">$122,825</strong></div>
-        <div class="kpi"><small>Total Expenses</small><strong id="kpi-expense">$71,929</strong></div>
-        <div class="kpi"><small>Net Profit</small><strong id="kpi-profit" style="color:var(--success)">+$50,896</strong></div>
-        <div class="kpi"><small>Open Invoices</small><strong id="kpi-open">$4,850</strong></div>
+        <div class="kpi"><small>Cash Inflow (YTD)</small><strong id="kpi-inflow">₹122,825</strong></div>
+        <div class="kpi"><small>Total Expenses</small><strong id="kpi-expense">₹71,929</strong></div>
+        <div class="kpi"><small>Net Profit</small><strong id="kpi-profit" style="color:var(--success)">+₹50,896</strong></div>
+        <div class="kpi"><small>Open Invoices</small><strong id="kpi-open">₹4,850</strong></div>
       </div>
 
       <div class="erp-charts-row">
@@ -478,7 +478,7 @@
       <h2 style="font-size:28px;margin-bottom:14px">General Ledger &amp; Transactions</h2>
       <form class="erp-form-inline" id="add-tx-form">
         <input type="text" id="tx-desc" placeholder="Description (e.g. Client Deposit)" required style="flex:1;min-width:180px">
-        <input type="number" id="tx-amt" placeholder="Amount ($)" step="0.01" required style="width:130px">
+        <input type="number" id="tx-amt" placeholder="Amount (₹)" step="0.01" required style="width:130px">
         <select id="tx-type"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select>
         <button class="btn sm" type="submit">+ Add Transaction</button>
       </form>
@@ -494,7 +494,7 @@
       <h2 style="font-size:28px;margin-bottom:14px">Invoices &amp; Estimates</h2>
       <form class="erp-form-inline" id="add-inv-form">
         <input type="text" id="inv-client" placeholder="Customer Name" required style="flex:1;min-width:180px">
-        <input type="number" id="inv-amt" placeholder="Total ($)" step="0.01" required style="width:130px">
+        <input type="number" id="inv-amt" placeholder="Total (₹)" step="0.01" required style="width:130px">
         <select id="inv-status"><option value="Sent">Sent</option><option value="Paid">Paid</option></select>
         <button class="btn sm" type="submit">+ Create Invoice</button>
       </form>
@@ -513,13 +513,13 @@
       <table class="erp-table">
         <thead><tr><th>Team Member</th><th>Type</th><th>Gross Pay</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td><strong>Jordan Alvarez</strong></td><td>W-2 Salaried</td><td>$5,400.00</td><td><span class="status-chip success">Ready</span></td></tr>
-          <tr><td><strong>Maya Patel</strong></td><td>W-2 Salaried</td><td>$4,850.00</td><td><span class="status-chip success">Ready</span></td></tr>
-          <tr><td><strong>Troy Styke</strong></td><td>1099 Contractor</td><td>$2,150.00</td><td><span class="status-chip info">Scheduled</span></td></tr>
+          <tr><td><strong>Jordan Alvarez</strong></td><td>W-2 Salaried</td><td>₹5,400.00</td><td><span class="status-chip success">Ready</span></td></tr>
+          <tr><td><strong>Maya Patel</strong></td><td>W-2 Salaried</td><td>₹4,850.00</td><td><span class="status-chip success">Ready</span></td></tr>
+          <tr><td><strong>Troy Styke</strong></td><td>1099 Contractor</td><td>₹2,150.00</td><td><span class="status-chip info">Scheduled</span></td></tr>
         </tbody>
       </table>
       </div>
-      <div style="margin-top:20px"><button class="btn" type="button" onclick="window.erpToast('Payroll approved! Direct deposits & tax filings queued.')">Approve &amp; Run Payroll ($12,400)</button></div>
+      <div style="margin-top:20px"><button class="btn" type="button" onclick="window.erpToast('Payroll approved! Direct deposits & tax filings queued.')">Approve &amp; Run Payroll (₹12,400)</button></div>
     </div>
 
     <div class="erp-pane" id="pane-tax">
@@ -561,20 +561,20 @@
 
   function render(){
     document.getElementById('tx-tbody').innerHTML=txs.map(function(t){
-      return '<tr><td>'+t.date+'</td><td><strong>'+t.desc+'</strong></td><td>'+t.cat+'</td><td style="color:'+(t.type==='income'?'#12A879':'#E05252')+';font-weight:700">'+(t.type==='income'?'+':'−')+'$'+Number(t.amt).toLocaleString()+'</td></tr>';
+      return '<tr><td>'+t.date+'</td><td><strong>'+t.desc+'</strong></td><td>'+t.cat+'</td><td style="color:'+(t.type==='income'?'#12A879':'#E05252')+';font-weight:700">'+(t.type==='income'?'+':'−')+'₹'+Number(t.amt).toLocaleString()+'</td></tr>';
     }).join('');
     document.getElementById('inv-tbody').innerHTML=invs.map(function(v,idx){
-      return '<tr><td><strong>'+v.id+'</strong></td><td>'+v.client+'</td><td><span class="status-chip '+(v.status==='Paid'?'success':'info')+'">'+v.status+'</span></td><td>$'+Number(v.amt).toLocaleString()+'</td><td>'+(v.status==='Sent'?'<button class="btn o sm" data-mark-paid="'+idx+'">Mark Paid</button>':'✓ Synced')+'</td></tr>';
+      return '<tr><td><strong>'+v.id+'</strong></td><td>'+v.client+'</td><td><span class="status-chip '+(v.status==='Paid'?'success':'info')+'">'+v.status+'</span></td><td>₹'+Number(v.amt).toLocaleString()+'</td><td>'+(v.status==='Sent'?'<button class="btn o sm" data-mark-paid="'+idx+'">Mark Paid</button>':'✓ Synced')+'</td></tr>';
     }).join('');
 
     var extraIn=txs.filter(function(t){return t.type==='income'}).reduce(function(a,b){return a+Number(b.amt)},0)-4200;
     var extraEx=txs.filter(function(t){return t.type==='expense'}).reduce(function(a,b){return a+Number(b.amt)},0)-620;
     var inflow=122825+extraIn, expense=71929+extraEx;
-    document.getElementById('kpi-inflow').textContent='$'+Math.round(inflow).toLocaleString();
-    document.getElementById('kpi-expense').textContent='$'+Math.round(expense).toLocaleString();
-    document.getElementById('kpi-profit').textContent='+$'+Math.round(inflow-expense).toLocaleString();
+    document.getElementById('kpi-inflow').textContent='₹'+Math.round(inflow).toLocaleString();
+    document.getElementById('kpi-expense').textContent='₹'+Math.round(expense).toLocaleString();
+    document.getElementById('kpi-profit').textContent='+₹'+Math.round(inflow-expense).toLocaleString();
     var openSum=invs.filter(function(i){return i.status==='Sent'}).reduce(function(a,b){return a+Number(b.amt)},0);
-    document.getElementById('kpi-open').textContent='$'+Math.round(openSum).toLocaleString();
+    document.getElementById('kpi-open').textContent='₹'+Math.round(openSum).toLocaleString();
   }
 
   document.getElementById('add-tx-form').addEventListener('submit',function(e){
